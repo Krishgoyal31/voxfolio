@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Voxfolio — Video CV Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Elevated editorial + studio typography pairing: Plus Jakarta Sans, Instrument Serif, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          display: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'sans-serif'],
+          serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          mono: ['"JetBrains Mono"', '"SF Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        },
+        colors: {
+          ink: {
+            DEFAULT: '#101624',
+            soft: '#2C3548',
+            muted: '#616C80',
+            faint: '#8D97AB',
+          },
+          accent: {
+            DEFAULT: '#3B6BF6',
+            hover: '#2B5AE4',
+            deep: '#1F49CA',
+            soft: '#EAF0FF',
+          },
+          studio: {
+            bg: '#ECF1F9',
+            green: '#149B63',
+            red: '#E5484D',
+            redDeep: '#CC3137',
+          }
+        }
+      }
+    }
+  };
+</script>
+<style>
+  /* ==========================================================================
+     VOXFOLIO LIQUID GLASS DESIGN SYSTEM (v3 — Full-Width Viewport Studio)
+     Richer optical backdrop refraction + crisp hairline edges + single-fold fit
+     ========================================================================== */
+  :root {
+    --bg: #ECF1F9;
+    --text: #101624;
+    --text-soft: #2C3548;
+    --muted: #616C80;
+    --faint: #8D97AB;
+    --accent: #3B6BF6;
+    --accent-hover: #2B5AE4;
+    --accent-deep: #1F49CA;
+    --accent-soft: #EAF0FF;
+    --success: #149B63;
+    --record: #E5484D;
+    --record-deep: #CC3137;
+    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    color: var(--text);
+    background-color: var(--bg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  /* --------------------------------------------------------------------------
+     ATMOSPHERIC DAYLIGHT BACKDROP (Fixed behind all surfaces)
+     -------------------------------------------------------------------------- */
+  .studio-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(960px 560px at 10% -6%, rgba(59, 107, 246, 0.14) 0%, transparent 64%),
+      radial-gradient(820px 520px at 92% 4%, rgba(139, 122, 248, 0.12) 0%, transparent 62%),
+      radial-gradient(900px 540px at 50% 102%, rgba(96, 165, 250, 0.10) 0%, transparent 66%),
+      linear-gradient(180deg, #F2F5FC 0%, #EBF0F9 52%, #EEF2FA 100%);
+  }
+
+  .studio-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(16, 22, 36, 0.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 22, 36, 0.024) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 86% 78% at 50% 18%, #000 18%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 86% 78% at 50% 18%, #000 18%, transparent 82%);
+  }
+
+  /* --------------------------------------------------------------------------
+     MULTI-TIER LIQUID GLASS MATERIALS & CRISP DOUBLE-RIM OUTLINES
+     (Inner specular white border + outer subtle navy hairline ring)
+     -------------------------------------------------------------------------- */
+  .glass-primary {
+    position: relative;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%);
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.075),
+      0 16px 38px -18px rgba(24, 38, 72, 0.16),
+      0 3px 10px -4px rgba(24, 38, 72, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  .glass-secondary {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 247, 253, 0.72) 100%);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.068),
+      0 4px 12px -6px rgba(24, 38, 72, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  }
+
+  .glass-floating {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(250, 252, 255, 0.70) 100%);
+    backdrop-filter: blur(32px) saturate(195%);
+    -webkit-backdrop-filter: blur(32px) saturate(195%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.072),
+      0 14px 32px -14px rgba(24, 38, 72, 0.16),
+      0 2px 6px -2px rgba(24, 38, 72, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  .glass-elevated {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 250, 255, 0.86) 100%);
+    backdrop-filter: blur(30px) saturate(190%);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.08),
+      0 16px 36px -14px rgba(24, 38, 72, 0.16),
+      0 3px 10px -4px rgba(24, 38, 72, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  .glass-well {
+    background: rgba(16, 22, 36, 0.045);
+    border: 1px solid rgba(16, 22, 36, 0.075);
+    box-shadow:
+      inset 0 1px 2px rgba(16, 22, 36, 0.07),
+      0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+
+  .glass-editor {
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(16, 22, 36, 0.095);
+    box-shadow:
+      inset 0 1px 3px rgba(16, 22, 36, 0.04),
+      0 1px 0 rgba(255, 255, 255, 0.94);
+  }
+  .glass-editor:hover {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(16, 22, 36, 0.13);
+  }
+  .glass-editor:focus {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: rgba(59, 107, 246, 0.45);
+    box-shadow:
+      0 0 0 3.5px rgba(59, 107, 246, 0.16),
+      0 8px 22px -12px rgba(59, 107, 246, 0.22);
+  }
+
+  /* Subtle top specular reflection strip on glass cards */
+  .specular-top {
+    position: relative;
+  }
+  .specular-top::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 22px;
+    right: 22px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.96) 50%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Fallback for browsers without backdrop-filter support */
+  @supports not (backdrop-filter: blur(10px)) {
+    .glass-primary,
+    .glass-floating,
+    .glass-secondary,
+    .glass-elevated,
+    .hero-band,
+    #tp {
+      background: rgba(255, 255, 255, 0.96);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     BALANCED RESPONSIVE CONTAINER
+     Adds comfortable breathing room on both sides without large empty gaps
+     -------------------------------------------------------------------------- */
+  .vf-container {
+    width: 100%;
+    max-width: 1660px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  @media (min-width: 640px) {
+    .vf-container { padding-left: 24px; padding-right: 24px; }
+  }
+  @media (min-width: 1024px) {
+    .vf-container { padding-left: 36px; padding-right: 36px; }
+  }
+  @media (min-width: 1536px) {
+    .vf-container { padding-left: 48px; padding-right: 48px; }
+  }
+
+  /* Extra subtle side inset for below-the-fold sections so cards aren't overly wide */
+  .vf-container-below {
+    max-width: 1520px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  @media (min-width: 640px) {
+    .vf-container-below { padding-left: 34px; padding-right: 34px; }
+  }
+  @media (min-width: 1024px) {
+    .vf-container-below { padding-left: 56px; padding-right: 56px; }
+  }
+  @media (min-width: 1536px) {
+    .vf-container-below { padding-left: 76px; padding-right: 76px; }
+  }
+
+  /* --------------------------------------------------------------------------
+     SINGLE-SCREEN FIRST FOLD: Navbar + Elevated Hero + Complete Studio
+     Fits cleanly inside 100dvh on MacBooks/laptops/desktops with zero cutoff
+     -------------------------------------------------------------------------- */
+  @media (min-width: 1024px) and (min-height: 760px) {
+    .studio-fold {
+      height: 100dvh;
+      min-height: 760px;
+      max-height: 1080px;
+      display: flex;
+      flex-direction: column;
+      padding-top: 12px;
+      padding-bottom: 14px;
+      gap: 12px;
+    }
+  }
+  @media (min-width: 1024px) and (max-height: 759px) {
+    .studio-fold {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: 12px;
+      padding-bottom: 16px;
+      gap: 12px;
+    }
+    .hero-band {
+      padding: 15px 22px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .studio-fold {
+      display: flex;
+      flex-direction: column;
+      padding-top: 12px;
+      padding-bottom: 20px;
+      gap: 14px;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     FLOATING CAPSULE NAVBAR (Compact 52px height)
+     -------------------------------------------------------------------------- */
+  .nav-capsule {
+    height: 52px;
+    padding: 0 8px 0 10px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .nav-capsule { height: 54px; padding: 0 10px 0 12px; }
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(120% 100% at 28% 18%, rgba(255, 255, 255, 0.36) 0%, transparent 54%),
+      linear-gradient(145deg, #5683FA 0%, #3B6BF6 48%, #264FD6 100%);
+    box-shadow:
+      0 5px 14px -4px rgba(59, 107, 246, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: transform 0.2s var(--ease-apple);
+    flex-shrink: 0;
+  }
+  .brand-link:hover .brand-mark { transform: scale(1.05); }
+
+  /* --------------------------------------------------------------------------
+     ELEVATED EDITORIAL HERO BAND
+     Larger, roomier intro presentation with crisp typography & live status
+     -------------------------------------------------------------------------- */
+  .hero-band {
+    border-radius: 22px;
+    padding: 18px 20px;
+    background:
+      radial-gradient(620px 220px at 8% 0%, rgba(59, 107, 246, 0.11), transparent 72%),
+      radial-gradient(520px 220px at 94% 100%, rgba(139, 122, 248, 0.11), transparent 72%),
+      linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.66) 100%);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.055),
+      0 14px 34px -18px rgba(24, 38, 72, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+  @media (min-width: 1024px) {
+    .hero-band { padding: 20px 28px; }
+  }
+
+  .hero-headline {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.032em;
+    line-height: 1.12;
+    color: var(--text);
+  }
+  .hero-serif-accent {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-size: 1.14em;
+    color: #2651DE;
+    padding-right: 0.04em;
+  }
+
+  /* --------------------------------------------------------------------------
+     BUTTON & CONTROL DESIGN SYSTEM
+     -------------------------------------------------------------------------- */
+  .vf-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.44rem;
+    height: 34px;
+    padding: 0 0.88rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 560;
+    letter-spacing: -0.008em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+    user-select: none;
+    transition:
+      transform 0.16s var(--ease-apple),
+      background 0.16s var(--ease-apple),
+      border-color 0.16s var(--ease-apple),
+      box-shadow 0.16s var(--ease-apple),
+      color 0.16s var(--ease-apple);
+  }
+  .vf-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .vf-btn:active:not(:disabled) { transform: translateY(0) scale(0.975); }
+  .vf-btn:disabled {
+    background: rgba(226, 232, 243, 0.72) !important;
+    border-color: rgba(16, 22, 36, 0.06) !important;
+    color: #949EB2 !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible,
+  .m:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 107, 246, 0.25) !important;
+  }
+
+  .vf-btn-sm { height: 30px; padding: 0 0.7rem; font-size: 11.8px; }
+  .vf-btn-studio { height: 40px; padding: 0 1.1rem; font-size: 13px; font-weight: 600; letter-spacing: -0.012em; }
+
+  .vf-btn-primary {
+    color: #FFFFFF;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.26) 0%, transparent 56%),
+      linear-gradient(180deg, #4E7BF8 0%, #3462EA 100%);
+    border-color: rgba(43, 90, 228, 0.45);
+    box-shadow:
+      0 7px 18px -7px rgba(59, 107, 246, 0.56),
+      0 1px 2px rgba(16, 22, 36, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+  .vf-btn-primary:hover:not(:disabled) {
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.30) 0%, transparent 58%),
+      linear-gradient(180deg, #4270F6 0%, #2855DC 100%);
+    box-shadow:
+      0 10px 22px -7px rgba(59, 107, 246, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
+
+  .vf-btn-glass {
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 249, 255, 0.82) 100%);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.08),
+      0 3px 9px -4px rgba(24, 38, 72, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+  .vf-btn-glass:hover:not(:disabled) {
+    background: #FFFFFF;
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.11),
+      0 7px 16px -6px rgba(24, 38, 72, 0.13);
+  }
+
+  .vf-btn-soft {
+    color: #1D44BE;
+    background: linear-gradient(180deg, rgba(235, 242, 255, 0.98) 0%, rgba(220, 232, 255, 0.90) 100%);
+    border-color: rgba(59, 107, 246, 0.24);
+    box-shadow:
+      0 4px 12px -6px rgba(59, 107, 246, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  .vf-btn-soft:hover:not(:disabled) {
+    background: linear-gradient(180deg, #E2EBFF 0%, #D2E0FF 100%);
+    border-color: rgba(59, 107, 246, 0.38);
+  }
+
+  .vf-btn-ghost {
+    color: #465066;
+    background: transparent;
+    border-color: transparent;
+  }
+  .vf-btn-ghost:hover:not(:disabled) {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.80);
+    box-shadow: 0 0 0 1px rgba(16, 22, 36, 0.05), 0 2px 6px -2px rgba(24, 38, 72, 0.08);
+    transform: translateY(-0.5px);
+  }
+
+  .vf-btn-record {
+    color: #FFFFFF;
+    background:
+      radial-gradient(120% 95% at 50% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 54%),
+      linear-gradient(180deg, #F05459 0%, #DC3A40 100%);
+    border-color: rgba(204, 49, 55, 0.44);
+    box-shadow:
+      0 9px 22px -7px rgba(229, 72, 77, 0.52),
+      0 2px 4px rgba(16, 22, 36, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+  .vf-btn-record:hover:not(:disabled) {
+    background:
+      radial-gradient(120% 95% at 50% 0%, rgba(255, 255, 255, 0.34) 0%, transparent 56%),
+      linear-gradient(180deg, #EA484E 0%, #CE2F35 100%);
+    box-shadow:
+      0 12px 26px -7px rgba(229, 72, 77, 0.60),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
+  .vf-btn-record .shutter-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.32);
+    flex-shrink: 0;
+  }
+  .vf-btn-record:disabled .shutter-dot {
+    background: #AAB2C2;
+    box-shadow: 0 0 0 2px rgba(170, 178, 194, 0.28);
+  }
+
+  .vf-btn-stop {
+    color: #FFFFFF;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 58%),
+      linear-gradient(180deg, #2B3447 0%, #101624 100%);
+    border-color: rgba(16, 22, 36, 0.55);
+    box-shadow:
+      0 7px 18px -7px rgba(16, 22, 36, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .vf-btn-stop:hover:not(:disabled) {
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.24) 0%, transparent 58%),
+      linear-gradient(180deg, #354057 0%, #192236 100%);
+  }
+
+  .vf-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    background: rgba(255, 255, 255, 0.78);
+    color: #465066;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.065),
+      0 2px 6px -2px rgba(24, 38, 72, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+    transition: transform 0.16s var(--ease-apple), background 0.16s var(--ease-apple), color 0.16s var(--ease-apple);
+    flex-shrink: 0;
+  }
+  .vf-icon-btn:hover:not(:disabled) { background: #FFFFFF; color: var(--text); transform: translateY(-0.5px); }
+  .vf-icon-btn:active:not(:disabled) { transform: scale(0.94); }
+  .vf-icon-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+  /* Tactile Apple Switch Pill */
+  .vf-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    height: 32px;
+    padding: 0 0.38rem 0 0.68rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 560;
+    cursor: pointer;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 0 1px rgba(16, 22, 36, 0.065), inset 0 1px 0 #FFFFFF;
+    transition: all 0.2s var(--ease-apple);
+    white-space: nowrap;
+  }
+  .vf-toggle:hover { color: var(--text); background: #FFFFFF; }
+  .vf-toggle.is-on {
+    color: #1D44BE;
+    background: linear-gradient(180deg, rgba(235, 242, 255, 0.96) 0%, rgba(222, 234, 255, 0.86) 100%);
+    border-color: rgba(59, 107, 246, 0.22);
+    box-shadow: 0 0 0 1px rgba(59, 107, 246, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+  .vf-toggle-bare {
+    padding: 0;
+    height: auto;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .toggle-track {
+    position: relative;
+    width: 28px;
+    height: 16px;
+    border-radius: 999px;
+    background: rgba(141, 151, 171, 0.42);
+    box-shadow: inset 0 1px 2px rgba(16, 22, 36, 0.14);
+    transition: background-color 0.2s var(--ease-apple);
+    flex-shrink: 0;
+  }
+  .vf-toggle.is-on .toggle-track {
+    background: linear-gradient(180deg, #4E7BF8 0%, #3462EA 100%);
+  }
+  .toggle-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(16, 22, 36, 0.24);
+    transition: transform 0.22s var(--ease-spring);
+  }
+  .vf-toggle.is-on .toggle-knob { transform: translateX(12px); }
+
+  /* Frosted Selects */
+  .vf-select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 32px;
+    padding: 0 1.9rem 0 0.72rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    background-color: rgba(255, 255, 255, 0.82);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23505A6E' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.62rem center;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 540;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(16, 22, 36, 0.07), inset 0 1px 0 #FFFFFF;
+    transition: background-color 0.15s var(--ease-apple), box-shadow 0.15s var(--ease-apple);
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  .vf-select:hover { background-color: #FFFFFF; box-shadow: 0 0 0 1px rgba(16, 22, 36, 0.11); }
+  .vf-select-sm { height: 28px; padding: 0 1.6rem 0 0.58rem; font-size: 11.2px; background-position: right 0.44rem center; }
+
+  /* Crisp Tactile Sliders */
+  .vf-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(16, 22, 36, 0.12);
+    box-shadow: inset 0 1px 1px rgba(16, 22, 36, 0.10);
+    cursor: pointer;
+    outline: none;
+  }
+  .vf-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid rgba(16, 22, 36, 0.12);
+    box-shadow: 0 2px 6px rgba(24, 38, 72, 0.22), 0 0 0 2px rgba(255, 255, 255, 0.9);
+    transition: transform 0.14s var(--ease-apple), box-shadow 0.14s var(--ease-apple);
+  }
+  .vf-range::-webkit-slider-thumb:hover {
+    transform: scale(1.14);
+    box-shadow: 0 3px 9px rgba(59, 107, 246, 0.30), 0 0 0 3px rgba(59, 107, 246, 0.18);
+  }
+  .vf-range::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid rgba(16, 22, 36, 0.12);
+    box-shadow: 0 2px 6px rgba(24, 38, 72, 0.22);
+    cursor: pointer;
+  }
+
+  /* Segmented Control */
+  .seg-group {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(16, 22, 36, 0.065);
+    box-shadow: inset 0 1px 2px rgba(16, 22, 36, 0.07), 0 1px 0 rgba(255, 255, 255, 0.85);
+    gap: 2px;
+  }
+  .m {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4.5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 560;
+    color: #535E73;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    user-select: none;
+    white-space: nowrap;
+    transition: all 0.18s var(--ease-apple);
+  }
+  .m:hover { color: var(--text); }
+  .m.on {
+    background: #FFFFFF;
+    color: var(--text);
+    font-weight: 650;
+    box-shadow: 0 2px 7px -2px rgba(16, 22, 36, 0.16), 0 0 0 0.5px rgba(16, 22, 36, 0.06);
+  }
+
+  /* Status Badge */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
+
+  /* --------------------------------------------------------------------------
+     CAMERA VIEWPORT (Zero blur/filters over live <canvas>!)
+     -------------------------------------------------------------------------- */
+  .viewport-shell {
+    position: relative;
+    border-radius: 16px;
+    background: #0A0F1C;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.16),
+      0 14px 34px -16px rgba(10, 15, 28, 0.45),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transition: box-shadow 0.28s var(--ease-apple);
+  }
+  .viewport-shell.is-recording-frame {
+    box-shadow:
+      0 0 0 2.5px rgba(229, 72, 77, 0.62),
+      0 0 0 6px rgba(229, 72, 77, 0.14),
+      0 18px 40px -16px rgba(229, 72, 77, 0.34);
+  }
+  .frame-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    border-color: rgba(255, 255, 255, 0.56);
+  }
+
+  #timer.is-recording {
+    color: var(--record-deep);
+    background: rgba(229, 72, 77, 0.11);
+    border-color: rgba(229, 72, 77, 0.30);
+    box-shadow: inset 0 1px 2px rgba(229, 72, 77, 0.12), 0 0 0 3px rgba(229, 72, 77, 0.08);
+  }
+
+  /* --------------------------------------------------------------------------
+     ANIMATIONS & MICRO-INTERACTIONS (GPU transform/opacity only)
+     -------------------------------------------------------------------------- */
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.34; } }
+  .rec-dot { animation: pulse 1.2s ease-in-out infinite; }
+
+  @keyframes recHalo {
+    0% { box-shadow: 0 9px 22px -7px rgba(229, 72, 77, 0.52), 0 0 0 0 rgba(229, 72, 77, 0.42); }
+    70% { box-shadow: 0 9px 22px -7px rgba(229, 72, 77, 0.52), 0 0 0 8px rgba(229, 72, 77, 0); }
+    100% { box-shadow: 0 9px 22px -7px rgba(229, 72, 77, 0.52), 0 0 0 0 rgba(229, 72, 77, 0); }
+  }
+  .rec-active-ring { animation: recHalo 1.9s ease-out infinite; }
+
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(1.24); }
+    24% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.35; transform: scale(0.92); }
+  }
+  .pop { animation: pop 0.94s var(--ease-spring) forwards; }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.975); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-card { animation: modalIn 0.24s var(--ease-spring) forwards; }
+
+  @keyframes tpIn {
+    from { opacity: 0; transform: translate(-50%, -10px) scale(0.985); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  }
+
+  .feat-card {
+    transition: transform 0.24s var(--ease-apple), box-shadow 0.24s var(--ease-apple), background 0.24s var(--ease-apple);
+  }
+  .feat-card:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 252, 255, 0.84) 100%);
+    box-shadow:
+      0 0 0 1px rgba(59, 107, 246, 0.16),
+      0 22px 48px -22px rgba(24, 38, 72, 0.20),
+      inset 0 1px 0 #FFFFFF;
+  }
+  .feat-card:hover .feat-icon { transform: scale(1.06); }
+  .feat-icon { transition: transform 0.24s var(--ease-spring); }
+
+  /* Subtle scrollbars */
+  .vf-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .vf-scroll::-webkit-scrollbar-track { background: transparent; }
+  .vf-scroll::-webkit-scrollbar-thumb {
+    background: rgba(97, 108, 128, 0.26);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .vf-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(97, 108, 128, 0.45);
+    background-clip: content-box;
+  }
+
+  /* Crisp keyboard shortcut chips */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    min-width: 22px;
+    height: 20px;
+    border-radius: 5.5px;
+    background: #FFFFFF;
+    border: 1px solid rgba(16, 22, 36, 0.11);
+    box-shadow: 0 1px 0 rgba(16, 22, 36, 0.06);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #364155;
+    line-height: 1;
+  }
+
+  /* --------------------------------------------------------------------------
+     VISIONOS FLOATING GLASS TELEPROMPTER
+     -------------------------------------------------------------------------- */
+  #tp {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 470px;
+    max-width: calc(100vw - 16px);
+    z-index: 55;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0 0 24px 24px;
+    background: linear-gradient(170deg, rgba(255, 255, 255, 0.90) 0%, rgba(247, 250, 255, 0.82) 100%);
+    backdrop-filter: blur(42px) saturate(210%);
+    -webkit-backdrop-filter: blur(42px) saturate(210%);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    border-top: none;
+    box-shadow:
+      0 0 0 1px rgba(16, 22, 36, 0.10),
+      0 32px 72px -18px rgba(16, 22, 36, 0.26),
+      0 10px 24px -10px rgba(59, 107, 246, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+  }
+  #tp.open {
+    display: flex;
+    animation: tpIn 0.26s var(--ease-spring);
+  }
+  #tp::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(59, 107, 246, 0.15) 0%, rgba(59, 107, 246, 0.95) 50%, rgba(59, 107, 246, 0.15) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  #tpHead {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 13px 8px;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+    border-bottom: 1px solid rgba(16, 22, 36, 0.065);
+    background: rgba(255, 255, 255, 0.56);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .tp-grabber {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 3.5px;
+    border-radius: 999px;
+    background: rgba(16, 22, 36, 0.16);
+    pointer-events: none;
+  }
+  #tpArea {
+    height: 152px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    position: relative;
+    user-select: none;
+  }
+  #tpArea::-webkit-scrollbar { display: none; }
+  #tpText {
+    position: relative;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    color: #101624;
+    line-height: 1.38;
+    font-size: 30px;
+    padding: 14px 24px 154px;
+    white-space: normal;
+  }
+  .tw {
+    border-radius: 8px;
+    padding: 0 0.09em;
+    cursor: pointer;
+    transition: color 0.16s var(--ease-apple), background-color 0.16s var(--ease-apple), box-shadow 0.16s var(--ease-apple);
+  }
+  .tw:hover { background: rgba(59, 107, 246, 0.09); }
+  .tw.done { color: rgba(97, 108, 128, 0.50); }
+  .tw.cur {
+    color: #1B42BF;
+    background: rgba(59, 107, 246, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(59, 107, 246, 0.24), 0 2px 10px -2px rgba(59, 107, 246, 0.18);
+  }
+  #tpFade {
+    pointer-events: none;
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 44px;
+    background: linear-gradient(to top, rgba(251, 252, 255, 0.96) 10%, rgba(251, 252, 255, 0) 100%);
+  }
+  #tpCtl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 9px;
+    padding: 9px 13px 11px;
+    border-top: 1px solid rgba(16, 22, 36, 0.065);
+    background: rgba(242, 246, 253, 0.78);
+    font-size: 11px;
+    font-weight: 600;
+    color: #465066;
+  }
+  .lens {
+    width: 0; height: 0;
+    border-left: 5.5px solid transparent;
+    border-right: 5.5px solid transparent;
+    border-bottom: 7.5px solid var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* Mobile viewport polish */
+  @media (max-width: 640px) {
+    #tp { max-width: calc(100vw - 12px); border-radius: 0 0 20px 20px; }
+    #tpArea { height: 136px; }
+    #tpCtl { padding: 8px 10px 10px; gap: 6px; }
+    .glass-primary { border-radius: 18px; }
+    .hero-band { border-radius: 18px; padding: 16px 16px; }
+    .vf-btn-studio { height: 38px; padding: 0 0.95rem; font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fixed Diffused Light Atmospheric Backdrop -->
+<div class="studio-atmosphere" aria-hidden="true"></div>
+<div class="studio-grid" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     FIRST SCREEN (100dvh FIT): FLOATING NAV + COMPACT HERO + FULL STUDIO
+     Everything above the fold fits cleanly with zero cutoff & full-width flow
+     ========================================================================== -->
+<div class="vf-container studio-fold">
+
+  <!-- FLOATING GLASS CAPSULE NAVBAR -->
+  <header class="nav-capsule glass-floating shrink-0">
+    <!-- Brand Lockup -->
+    <a href="#" class="brand-link flex items-center gap-2.5 min-w-0 rounded-full pr-2 focus:outline-none">
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="w-[20px] h-[20px] text-white" viewBox="0 0 24 24" fill="none">
+          <rect x="2.75" y="5" width="13.5" height="14" rx="4" stroke="currentColor" stroke-width="1.9" />
+          <path d="M16.5 9.8L20.6 7.4C21.15 7.08 21.85 7.48 21.85 8.12V15.88C21.85 16.52 21.15 16.92 20.6 16.6L16.5 14.2" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+          <path d="M6.8 12H6.81M9.5 9.4V14.6M12.2 10.6V13.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-display font-bold text-[14.5px] tracking-[0.06em] text-ink">VOXFOLIO</span>
+        <span class="hidden sm:inline-block w-px h-3.5 bg-[#101624]/12"></span>
+        <span class="hidden sm:inline text-[12px] font-medium text-ink-muted truncate">Video CV Studio</span>
+      </div>
+    </a>
+
+    <!-- Device Status Capsule + Navigation Utilities -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="hidden md:flex items-center gap-1 px-1.5 h-[34px] rounded-full glass-secondary">
+        <div id="navCamBadge" class="inline-flex items-center gap-1.5 px-2.5 h-[24px] rounded-full text-[11.5px] font-medium text-ink-soft" title="Camera status">
+          <span id="navCamDot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <span id="navCamText">Camera…</span>
+        </div>
+        <span class="w-px h-3.5 bg-[#101624]/10"></span>
+        <div id="navMicBadge" class="inline-flex items-center gap-1.5 px-2.5 h-[24px] rounded-full text-[11.5px] font-medium text-ink-soft" title="Microphone status">
+          <span id="navMicDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+          <span id="navMicText">Mic…</span>
+        </div>
+      </div>
+
+      <button id="guideBtn" type="button" class="vf-btn vf-btn-ghost vf-btn-sm" title="Quick recording guide">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="hidden sm:inline">Guide</span>
+      </button>
+
+      <button id="helpBtn" type="button" class="vf-btn vf-btn-ghost vf-btn-sm" title="Help &amp; keyboard shortcuts">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="hidden sm:inline">Help</span>
+      </button>
+
+      <button id="settingsBtn" type="button" class="vf-icon-btn" title="Studio settings" aria-label="Studio settings">
+        <svg class="w-[15px] h-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ELEVATED CINEMATIC HERO BAND (with integrated live status feedback) -->
+  <section class="hero-band shrink-0 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8">
+    <!-- Left: Eyebrow Badge + Larger Editorial Headline + Supporting Copy -->
+    <div class="min-w-0 flex flex-col gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft border border-accent/15 text-[10.5px] font-bold tracking-[0.09em] text-accent-deep uppercase shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          Personal Studio
+        </span>
+      </div>
+      <h1 class="hero-headline text-[24px] sm:text-[29px] xl:text-[33px]">
+        Your Next Opportunity Starts With Your <span class="hero-serif-accent">Introduction.</span>
+      </h1>
+      <p class="text-[13px] sm:text-[14px] text-ink-muted leading-relaxed max-w-[680px]">
+        Prepare your script, follow every word beneath your lens, and record a polished video CV directly in your browser.
+      </p>
+    </div>
+
+    <!-- Right: Capability Highlights + Live Studio Status Strip -->
+    <div class="flex flex-col lg:items-end gap-2.5 shrink-0">
+      <div class="hidden sm:flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 border border-white/95 shadow-[0_0_0_1px_rgba(16,22,36,0.055),0_2px_6px_-2px_rgba(24,38,72,0.06)] text-[11.5px] font-semibold text-ink-soft">
+          <svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h11"/><path d="M4 17h14"/></svg>
+          Smart Teleprompter
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 border border-white/95 shadow-[0_0_0_1px_rgba(16,22,36,0.055),0_2px_6px_-2px_rgba(24,38,72,0.06)] text-[11.5px] font-semibold text-ink-soft">
+          <svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>
+          HD Recording
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 border border-white/95 shadow-[0_0_0_1px_rgba(16,22,36,0.055),0_2px_6px_-2px_rgba(24,38,72,0.06)] text-[11.5px] font-semibold text-ink-soft">
+          <svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Instant Preview
+        </span>
+      </div>
+
+      <!-- Integrated live toast message (#banner) + status pill (#status) -->
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#101624]/[0.045] text-[12px] font-medium text-ink-soft min-w-0 max-w-full lg:max-w-[400px]">
+          <svg class="w-3.5 h-3.5 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span id="banner" class="truncate">Allow camera &amp; microphone, check your framing, then press Start recording.</span>
+        </div>
+        <div id="status" class="status-pill bg-amber-50/90 border-amber-200/80 text-amber-700">
+          <span class="status-dot bg-amber-500"></span>
+          <span>INITIALIZING</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN RECORDING STUDIO WORKSPACE (fills remaining 100dvh cleanly!) -->
+  <main class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.58fr)_minmax(360px,1fr)] xl:grid-cols-[minmax(0,1.62fr)_minmax(400px,1fr)] gap-3.5 xl:gap-4 items-stretch">
+
+    <!-- LEFT COLUMN: CAMERA STUDIO -->
+    <section class="glass-primary specular-top p-3 flex flex-col gap-2.5 min-h-0 lg:h-full">
+
+      <!-- Camera Top Utility Bar -->
+      <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <div class="inline-flex items-center gap-2 px-3 h-[32px] rounded-full glass-secondary min-w-0 max-w-full">
+          <span id="studioCamDot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <span id="camLabel" class="text-[12px] font-semibold text-ink truncate">Connecting camera…</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="flipBtn" type="button" class="vf-toggle is-on" title="Mirror webcam preview and recording" aria-pressed="true">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M12 2v20"/></svg>
+            <span>Mirror</span>
+            <span class="toggle-track"><span class="toggle-knob"></span></span>
+          </button>
+
+          <button id="clarityBtn" type="button" class="vf-toggle is-on" title="Enhance sharpness, brightness, and contrast" aria-pressed="true">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span>Clarity</span>
+            <span class="toggle-track"><span class="toggle-knob"></span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cinematic Unobstructed Video Viewport (flex-1 keeps bottom dock always visible!) -->
+      <div id="viewportFrame" class="viewport-shell flex-1 min-h-[220px] aspect-video lg:aspect-auto w-full flex items-center justify-center">
+        <canvas id="canvas" class="w-full h-full object-contain block"></canvas>
+        <video id="raw" autoplay playsinline muted class="hidden"></video>
+
+        <!-- Delicate optical corner framing guides -->
+        <div class="pointer-events-none absolute inset-3.5">
+          <div class="frame-corner top-0 left-0 border-t-[1.5px] border-l-[1.5px] rounded-tl-[6px]"></div>
+          <div class="frame-corner top-0 right-0 border-t-[1.5px] border-r-[1.5px] rounded-tr-[6px]"></div>
+          <div class="frame-corner bottom-0 left-0 border-b-[1.5px] border-l-[1.5px] rounded-bl-[6px]"></div>
+          <div class="frame-corner bottom-0 right-0 border-b-[1.5px] border-r-[1.5px] rounded-br-[6px]"></div>
+        </div>
+        <div class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 w-8 h-[2px] rounded-full bg-white/35"></div>
+
+        <!-- Live Recording Pill Overlay -->
+        <div id="recPill" class="hidden absolute top-3 left-3 items-center gap-2 px-3 py-1 rounded-full bg-[#E5484D]/92 backdrop-blur-md text-white text-[11.5px] font-semibold font-mono shadow-[0_8px_20px_-6px_rgba(229,72,77,0.65)] border border-white/25 tracking-tight">
+          <span class="w-2 h-2 rounded-full bg-white rec-dot"></span>
+          <span id="recText">REC 00:00</span>
+        </div>
+
+        <!-- Camera Loading / Error Overlay -->
+        <div id="camHold" class="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#F8FAFE]/97 to-[#EBF1FA]/97">
+          <div class="w-12 h-12 rounded-2xl glass-elevated flex items-center justify-center text-accent mb-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="3"/></svg>
+          </div>
+          <h2 id="holdTitle" class="font-display text-[16px] font-bold tracking-[-0.018em] text-ink mb-1">Starting camera &amp; microphone…</h2>
+          <p id="holdSub" class="text-[12.5px] text-ink-muted max-w-md mb-4 leading-relaxed">Click Allow when your browser asks. Your video stays locally on your device.</p>
+          <button id="retryBtn" type="button" class="vf-btn vf-btn-primary hidden">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Retry camera</span>
+          </button>
+        </div>
+
+        <!-- VisionOS Countdown Overlay -->
+        <div id="cd" class="hidden absolute inset-0 z-30 flex-col items-center justify-center bg-[#0F172A]/34 backdrop-blur-[3px] pointer-events-none">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full glass-elevated border-[3px] border-white/95 shadow-[0_24px_56px_rgba(15,23,42,0.28),0_0_0_6px_rgba(59,107,246,0.22)] flex items-center justify-center">
+            <span id="cdNum" class="text-5xl sm:text-6xl font-bold text-ink font-display leading-none tracking-tight">3</span>
+          </div>
+          <div class="mt-3.5 px-4 py-1.5 rounded-full glass-elevated text-[12px] font-semibold text-ink flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            Look at the camera lens
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Hardware Control Deck (Devices + Recording Transport + Meter + Timer) -->
+      <div class="shrink-0 rounded-[18px] glass-elevated px-3 py-2.5 flex flex-col gap-2">
+        <!-- Row 1: Device Selection -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <div class="flex items-center gap-1.5 flex-1 min-w-0">
+            <span class="w-6 h-6 rounded-full bg-[#101624]/[0.05] flex items-center justify-center text-ink-muted shrink-0" title="Camera">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </span>
+            <select id="camSel" class="vf-select flex-1 min-w-0" title="Select camera" aria-label="Select camera"></select>
+            <button id="switchCamBtn" type="button" class="vf-icon-btn" title="Switch to next camera" aria-label="Switch to next camera">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+
+          <span class="hidden sm:block w-px h-5 bg-[#101624]/[0.08] shrink-0"></span>
+
+          <div class="flex items-center gap-1.5 flex-1 min-w-0">
+            <span class="w-6 h-6 rounded-full bg-[#101624]/[0.05] flex items-center justify-center text-ink-muted shrink-0" title="Microphone">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </span>
+            <select id="micSel" class="vf-select flex-1 min-w-0" title="Select microphone" aria-label="Select microphone"></select>
+          </div>
+        </div>
+
+        <div class="h-px bg-[#101624]/[0.06]"></div>
+
+        <!-- Row 2: Recording Transport + Mic Level + Timer -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button id="recBtn" type="button" class="vf-btn vf-btn-record vf-btn-studio" disabled>
+              <span class="shutter-dot"></span>
+              <span>Start recording</span>
+            </button>
+            <button id="stopBtn" type="button" class="vf-btn vf-btn-stop vf-btn-studio" disabled>
+              <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/></svg>
+              <span>Stop &amp; save</span>
+            </button>
+            <button id="tpBtn" type="button" class="vf-btn vf-btn-soft vf-btn-studio">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="7.5" y1="9.5" x2="16.5" y2="9.5"/><line x1="7.5" y1="13.5" x2="13.5" y2="13.5"/></svg>
+              <span>Open teleprompter</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <div class="glass-well flex items-center gap-2 h-[40px] px-2.5 sm:px-3 rounded-full" title="Live microphone level">
+              <svg id="micIcon" class="w-3.5 h-3.5 text-[#149B63] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              <div class="w-16 sm:w-20 h-[6px] bg-[#101624]/[0.10] rounded-full overflow-hidden">
+                <div id="micBar" class="h-full w-0 bg-gradient-to-r from-[#149B63] via-[#E5A318] to-[#E5484D] rounded-full transition-[width] duration-75"></div>
+              </div>
+              <span id="micPct" class="font-mono text-[10.5px] font-semibold text-ink-soft w-8 text-right">0%</span>
+            </div>
+
+            <div id="timer" class="glass-well font-mono text-[15.5px] font-semibold h-[40px] px-3 rounded-full flex items-center justify-center min-w-[74px] text-ink transition-all">00:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: SCRIPT & TELEPROMPTER STUDIO (exact height match!) -->
+    <aside class="glass-primary specular-top p-3.5 sm:p-4 flex flex-col gap-2.5 min-h-0 lg:h-full">
+      <!-- Script Header -->
+      <div class="shrink-0 flex items-start justify-between gap-2.5">
+        <div class="min-w-0">
+          <h2 class="font-display text-[16px] font-bold tracking-[-0.022em] text-ink leading-tight">Your Story, Perfectly Delivered.</h2>
+          <p class="text-[12px] text-ink-muted mt-0.5 leading-snug">Prepare your introduction — automatically saved in this browser.</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+          <span class="inline-flex items-center gap-1.5 px-2.5 h-[26px] rounded-full bg-[#149B63]/10 border border-[#149B63]/20 text-[10.8px] font-semibold text-[#0E7A4D]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#149B63]"></span>
+            <span id="saved">Saved</span>
+          </span>
+          <button id="resetScript" type="button" class="vf-btn vf-btn-glass vf-btn-sm !h-[26px] !px-2.5 !text-[11px]" title="Reset script to template">Reset</button>
+        </div>
+      </div>
+
+      <!-- Distraction-Free Frosted White Writing Surface (flex-1 scales cleanly!) -->
+      <div class="flex-1 min-h-[210px] lg:min-h-0 flex flex-col gap-1.5">
+        <textarea
+          id="script"
+          rows="10"
+          placeholder="Write or paste your video CV introduction here…"
+          class="vf-scroll glass-editor flex-1 min-h-[180px] lg:min-h-0 w-full resize-y lg:resize-none rounded-[16px] text-[13.8px] sm:text-[14px] leading-[1.68] text-ink placeholder-ink-faint p-3.5 sm:p-4 transition-all focus:outline-none"
+        ></textarea>
+
+        <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 px-1 text-[11.5px] text-ink-muted">
+          <span><strong id="wc" class="font-semibold text-ink">0</strong> words · est. <strong id="dur" class="font-semibold text-accent-deep">0s</strong></span>
+          <span class="inline-flex items-center gap-1.5">
+            <span>Format</span>
+            <span id="fmt" class="font-mono text-[10.5px] font-semibold text-ink-soft px-2 py-0.5 rounded-full glass-secondary">…</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Embedded Teleprompter Control Module -->
+      <div class="shrink-0 rounded-[16px] glass-secondary px-3 py-2.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-accent-soft flex items-center justify-center text-accent">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </span>
+            <span class="text-[12px] font-semibold text-ink">Teleprompter</span>
+          </div>
+          <button id="sLaunchBtn" type="button" class="inline-flex items-center gap-1 text-[11.5px] font-semibold text-accent hover:text-accent-hover transition-colors cursor-pointer bg-transparent border-0 p-0">
+            <span>Launch overlay</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="seg-group" role="tablist" aria-label="Teleprompter mode">
+            <button id="sWord" type="button" class="m on" role="tab" title="Voice-follow speech recognition mode">Voice</button>
+            <button id="sPace" type="button" class="m" role="tab" title="Offline voice-activated pace mode">Pace</button>
+            <button id="sSpeed" type="button" class="m" role="tab" title="Fixed-speed scrolling mode">Speed</button>
+          </div>
+
+          <div class="flex items-center gap-2 text-[11.5px] font-medium text-ink-muted">
+            <label for="sSize">Text</label>
+            <input id="sSize" type="range" min="20" max="48" step="2" value="30" class="vf-range w-[74px]" />
+            <span id="sSizeVal" class="font-mono text-[11px] font-semibold text-ink-soft w-8 text-right">30px</span>
+          </div>
+        </div>
+
+        <!-- Crisp SVG Shortcut Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#101624]/[0.06] text-[11px] text-ink-muted">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="kbd">Space</span><span>Pause</span>
+            <span class="text-ink-faint">·</span>
+            <span class="kbd" aria-label="Left arrow">
+              <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+            <span class="kbd" aria-label="Right arrow">
+              <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+            <span>Step</span>
+            <span class="text-ink-faint">·</span>
+            <span class="kbd">Esc</span><span>Close</span>
+          </div>
+          <button id="recenterQuickBtn" type="button" class="text-[11px] font-semibold text-ink-soft hover:text-accent transition-colors cursor-pointer bg-transparent border-0 p-0" title="Dock teleprompter back under webcam lens">
+            Dock under lens
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- ==========================================================================
+     BELOW-THE-FOLD: PRO TIP + CAPABILITIES + WORKFLOW + PRIVACY + FOOTER
+     Slightly inset side margins for comfortable editorial reading width
+     ========================================================================== -->
+<div class="vf-container vf-container-below pb-20">
+
+  <!-- Full-Width Eye-Contact Pro Tip Banner -->
+  <div class="mt-4 glass-secondary rounded-[18px] px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <p class="text-[12.5px] sm:text-[13px] text-ink-soft leading-snug">
+        <strong class="font-semibold text-ink">Natural eye contact tip:</strong> Keep your browser docked at the top of your screen so the floating glass teleprompter sits right beneath your webcam lens. Skipped a word? Keep talking — Voice mode catches right up.
+      </p>
+    </div>
+    <span class="text-[11px] font-semibold text-ink-muted shrink-0 hidden md:inline">Drag teleprompter · Double-click header to re-dock</span>
+  </div>
+
+  <!-- Capabilities Grid -->
+  <section class="mt-14 pt-12 border-t border-[#101624]/[0.08]">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-secondary text-[10.5px] font-bold uppercase tracking-[0.1em] text-accent-deep mb-2.5">
+          Capabilities
+        </div>
+        <h2 class="font-display text-[26px] sm:text-[32px] font-bold tracking-[-0.032em] leading-[1.15] text-ink">
+          Everything You Need. One <span class="hero-serif-accent">Beautiful</span> Studio.
+        </h2>
+      </div>
+      <p class="text-[13.5px] sm:text-[14px] text-ink-muted max-w-md leading-relaxed">
+        Engineered for students, fresh graduates, and professionals recording confident, recruiter-ready introductions.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <article class="glass-primary feat-card specular-top p-6">
+        <div class="feat-icon w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#EEF3FF] to-[#DFEAFF] border border-white/95 shadow-[0_6px_16px_-6px_rgba(59,107,246,0.32)] text-accent flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/><circle cx="16.5" cy="13" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Intelligent Teleprompter</h3>
+        <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Floating frosted glass aligned beneath your webcam lens so your gaze stays steady and natural.</p>
+      </article>
+
+      <article class="glass-primary feat-card specular-top p-6">
+        <div class="feat-icon w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#EEF3FF] to-[#DFEAFF] border border-white/95 shadow-[0_6px_16px_-6px_rgba(59,107,246,0.32)] text-accent flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="3"/></svg>
+        </div>
+        <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Professional Camera Studio</h3>
+        <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Switch cameras seamlessly, toggle mirroring, and boost sharpness with real-time WebGL clarity.</p>
+      </article>
+
+      <article class="glass-primary feat-card specular-top p-6">
+        <div class="feat-icon w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#EEF3FF] to-[#DFEAFF] border border-white/95 shadow-[0_6px_16px_-6px_rgba(59,107,246,0.32)] text-accent flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2.5l2-6 3.5 12 3-9 2.5 5 2-2H22"/></svg>
+        </div>
+        <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Live Audio Monitoring</h3>
+        <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Real-time microphone metering verifies crisp, balanced volume before you hit record.</p>
+      </article>
+
+      <article class="glass-primary feat-card specular-top p-6">
+        <div class="feat-icon w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#EEF3FF] to-[#DFEAFF] border border-white/95 shadow-[0_6px_16px_-6px_rgba(59,107,246,0.32)] text-accent flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+        </div>
+        <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Voice-Follow Technology</h3>
+        <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Speech recognition advances your script word by word — with smooth Pace and Speed modes ready anytime.</p>
+      </article>
+
+      <article class="glass-primary feat-card specular-top p-6">
+        <div class="feat-icon w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#EEF3FF] to-[#DFEAFF] border border-white/95 shadow-[0_6px_16px_-6px_rgba(59,107,246,0.32)] text-accent flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polygon points="10 8.5 16 12 10 15.5 10 8.5"/></svg>
+        </div>
+        <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Instant Video Recording</h3>
+        <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Record in MP4 or WebM directly inside your browser, preview immediately, and download in one click.</p>
+      </article>
+
+      <article class="glass-primary feat-card specular-top p-6">
+        <div class="feat-icon w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#EEF3FF] to-[#DFEAFF] border border-white/95 shadow-[0_6px_16px_-6px_rgba(59,107,246,0.32)] text-accent flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Personal Script Workspace</h3>
+        <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Craft your story in a serene writing canvas with automatic local browser saving and live duration estimates.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="mt-14">
+    <div class="mb-7">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-secondary text-[10.5px] font-bold uppercase tracking-[0.1em] text-accent-deep mb-2.5">
+        Workflow
+      </div>
+      <h2 class="font-display text-[24px] sm:text-[28px] font-bold tracking-[-0.03em] text-ink">Three Calm Steps to a Standout Take</h2>
+    </div>
+
+    <div class="relative grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <div class="hidden md:block pointer-events-none absolute top-[44px] left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-[#3B6BF6]/30 to-transparent" aria-hidden="true"></div>
+
+      <div class="glass-primary feat-card specular-top p-6 flex flex-col gap-3.5">
+        <span class="relative z-10 w-10 h-10 rounded-full glass-elevated flex items-center justify-center font-mono text-[12px] font-bold text-accent-deep">01</span>
+        <div>
+          <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Prepare Your Story</h3>
+          <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Write or paste your introduction and refine it until the pacing sounds natural and authentic.</p>
+        </div>
+      </div>
+
+      <div class="glass-primary feat-card specular-top p-6 flex flex-col gap-3.5">
+        <span class="relative z-10 w-10 h-10 rounded-full glass-elevated flex items-center justify-center font-mono text-[12px] font-bold text-accent-deep">02</span>
+        <div>
+          <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Step Into The Studio</h3>
+          <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Check framing, clarity, and microphone level, then dock the floating teleprompter beneath your lens.</p>
+        </div>
+      </div>
+
+      <div class="glass-primary feat-card specular-top p-6 flex flex-col gap-3.5">
+        <span class="relative z-10 w-10 h-10 rounded-full glass-elevated flex items-center justify-center font-mono text-[12px] font-bold text-accent-deep">03</span>
+        <div>
+          <h3 class="font-display text-[16px] font-bold tracking-[-0.015em] text-ink">Record. Review. Download.</h3>
+          <p class="text-[13.5px] text-ink-muted mt-1.5 leading-relaxed">Follow the 3-second countdown, speak confidently, preview your take immediately, and save your file.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Section -->
+  <section class="mt-10">
+    <div class="glass-primary specular-top p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+      <div class="w-12 h-12 rounded-[16px] bg-gradient-to-br from-[#ECFDF3] to-[#D8F5E6] border border-white/95 shadow-[0_8px_20px_-8px_rgba(20,155,99,0.3)] text-[#149B63] flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div class="space-y-1">
+        <h3 class="font-display text-[16px] font-bold tracking-[-0.018em] text-ink">Your Content. Your Control.</h3>
+        <p class="text-[13.5px] text-ink-soft leading-relaxed">
+          Your video recording and script are processed locally inside your browser using your device's camera, microphone, and local storage. Voxfolio does not require uploading your video to a separate server.
+        </p>
+        <p class="text-[12px] text-ink-muted leading-relaxed">
+          Transparency note: When Voice-Follow mode is active, your browser's speech recognition API may process audio through your browser vendor's external speech service. Choose Pace or Speed mode for completely offline teleprompting.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimalist Footer -->
+  <footer class="mt-14 pt-7 border-t border-[#101624]/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="w-6 h-6 rounded-[8px] bg-gradient-to-br from-[#5683FA] to-[#264FD6] inline-flex items-center justify-center shadow-[0_3px_10px_-3px_rgba(59,107,246,0.45)]">
+          <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none">
+            <rect x="2.75" y="5" width="13.5" height="14" rx="4" stroke="currentColor" stroke-width="2.1"/>
+            <path d="M16.5 9.8L21 7.2V16.8L16.5 14.2" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold text-[13.5px] tracking-[0.06em] text-ink">VOXFOLIO</span>
+        <span class="text-ink-faint">·</span>
+        <span class="text-[12.5px] font-medium text-ink-muted">Your Story. Your Skills. Your First Impression.</span>
+      </div>
+      <p class="text-[12px] text-ink-muted">A browser-native video CV studio built for clear, confident introductions with a floating teleprompter and local recording tools.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 text-[12px] text-ink-muted">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-secondary text-[11.5px] font-medium text-ink-soft">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#149B63]"></span>
+        Privacy-first · Local video
+      </span>
+      <span>© 2026 Voxfolio</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== VISIONOS FLOATING GLASS TELEPROMPTER ===== -->
+<div id="tp" role="region" aria-label="Floating teleprompter">
+  <div id="tpHead" title="Drag anywhere — double-click to dock under lens">
+    <div class="tp-grabber" aria-hidden="true"></div>
+    <div class="flex items-center gap-2 min-w-0 pt-1">
+      <span class="lens" title="Camera lens is directly above"></span>
+      <div class="w-10 h-[5px] bg-[#101624]/[0.10] rounded-full overflow-hidden shrink-0">
+        <div id="tpMic" class="h-full w-0 bg-gradient-to-r from-[#149B63] via-[#E5A318] to-[#E5484D] rounded-full transition-[width] duration-75"></div>
+      </div>
+      <span id="vs" class="truncate px-2.5 py-0.5 rounded-full bg-white/85 border border-white/95 text-[10.5px] font-semibold text-ink-muted max-w-[205px] shadow-[0_0_0_0.5px_rgba(16,22,36,0.06)]">Ready</span>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0 pt-1">
+      <span id="prog" class="font-mono text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-white/85 border border-white/95 text-ink shadow-[0_0_0_0.5px_rgba(16,22,36,0.06)]">0 / 0</span>
+      <button id="tpClose" type="button" class="w-6 h-6 rounded-full bg-white/85 hover:bg-[#FEF2F2] hover:text-[#E5484D] text-ink-muted inline-flex items-center justify-center cursor-pointer border border-white/95 shadow-[0_0_0_0.5px_rgba(16,22,36,0.08)] transition-colors" title="Close teleprompter" aria-label="Close teleprompter">
+        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="tpArea">
+    <div id="tpText"></div>
+    <div id="tpFade"></div>
+  </div>
+
+  <div id="tpCtl">
+    <button id="goBtn" type="button" class="vf-btn vf-btn-primary vf-btn-sm !h-[28px] !px-3 !text-[11.2px]">
+      <svg class="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 12 12"><path d="M2.5 1.8a.6.6 0 0 1 .9-.52l6.8 4.2a.6.6 0 0 1 0 1.04l-6.8 4.2A.6.6 0 0 1 2.5 10.2V1.8Z"/></svg>
+      <span>Start</span>
+    </button>
+
+    <button id="rstBtn" type="button" class="vf-icon-btn !w-[28px] !h-[28px]" title="Reset to beginning" aria-label="Reset teleprompter">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+
+    <div class="seg-group !p-[2.5px]">
+      <span id="mWord" class="m on !py-[3px] !px-2.5 !text-[11px]" title="Voice-follow speech tracking">Word</span>
+      <span id="mPace" class="m !py-[3px] !px-2.5 !text-[11px]" title="Offline voice-activated pace">Pace</span>
+      <span id="mSpeed" class="m !py-[3px] !px-2.5 !text-[11px]" title="Fixed-speed scrolling">Speed</span>
+    </div>
+
+    <select id="lang" class="vf-select vf-select-sm" title="Speech recognition language" aria-label="Speech recognition language">
+      <option value="en-IN">EN-IN</option>
+      <option value="en-US">EN-US</option>
+      <option value="en-GB">EN-GB</option>
+    </select>
+
+    <label class="flex items-center gap-1.5" title="Teleprompter font size">
+      <span class="text-ink-muted">Size</span>
+      <input id="size" type="range" min="20" max="48" step="2" value="30" class="vf-range w-14">
+    </label>
+
+    <label class="flex items-center gap-1.5" title="Teleprompter panel width">
+      <span class="text-ink-muted">Width</span>
+      <input id="width" type="range" min="300" max="720" step="10" value="470" class="vf-range w-14">
+    </label>
+
+    <label class="flex items-center gap-1.5" title="Microphone voice sensitivity">
+      <span class="text-ink-muted">Mic</span>
+      <input id="sens" type="range" min="0.5" max="2.2" step="0.1" value="1.1" class="vf-range w-12">
+    </label>
+
+    <label id="wpmWrap" class="hidden items-center gap-1.5" title="Words per minute">
+      <span class="text-ink-muted">WPM</span>
+      <input id="wpm" type="range" min="90" max="210" step="5" value="140" class="vf-range w-14">
+    </label>
+
+    <label id="spdWrap" class="hidden items-center gap-1.5" title="Scroll speed">
+      <span class="text-ink-muted">Speed</span>
+      <input id="spd" type="range" min="1" max="10" step="1" value="3" class="vf-range w-14">
+    </label>
+  </div>
+</div>
+
+<!-- ===== RECORDING RESULTS MODAL ===== -->
+<div id="result" class="hidden fixed inset-0 z-[60] bg-[#101624]/35 backdrop-blur-[8px] items-center justify-center p-4">
+  <div class="modal-card w-full max-w-2xl glass-elevated rounded-[24px] overflow-hidden">
+    <div class="px-5 py-4 border-b border-[#101624]/[0.07] flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-[14px] bg-[#149B63]/12 border border-[#149B63]/20 text-[#149B63] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="min-w-0">
+          <h2 class="font-display text-[16px] font-bold tracking-[-0.018em] text-ink">Recording saved</h2>
+          <p id="resMeta" class="text-[11.5px] text-ink-muted font-mono truncate"></p>
+        </div>
+      </div>
+      <button id="resClose" type="button" class="vf-icon-btn" aria-label="Close recording preview">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <div class="rounded-[18px] overflow-hidden bg-[#0A0F1C] shadow-[0_12px_28px_-10px_rgba(10,15,28,0.38)] border border-[#101624]/10">
+        <video id="play" controls class="w-full max-h-[380px] block bg-black"></video>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="text-[12.5px] text-ink-muted inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#149B63] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Downloaded automatically to your device.
+        </span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="dlBtn" type="button" class="vf-btn vf-btn-primary">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download again</span>
+          </button>
+          <button id="againBtn" type="button" class="vf-btn vf-btn-glass">
+            <span class="w-2 h-2 rounded-full bg-studio-red"></span>
+            <span>Record another take</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUICK GUIDE MODAL ===== -->
+<div id="guideModal" class="hidden fixed inset-0 z-[60] bg-[#101624]/35 backdrop-blur-[8px] items-center justify-center p-4">
+  <div class="modal-card w-full max-w-lg glass-elevated rounded-[24px] overflow-hidden">
+    <div class="px-5 py-4 border-b border-[#101624]/[0.07] flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-[16px] font-bold tracking-[-0.018em] text-ink">Quick Recording Guide</h2>
+        <p class="text-[12px] text-ink-muted mt-0.5">Four small habits for a recruiter-ready Video CV.</p>
+      </div>
+      <button data-close="guideModal" type="button" class="vf-icon-btn" aria-label="Close guide">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="p-5 space-y-3 text-[13.5px] leading-relaxed text-ink-muted">
+      <div class="flex gap-3 p-3.5 rounded-[16px] glass-secondary">
+        <span class="font-mono text-[11px] font-bold text-accent-deep bg-accent-soft rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">1</span>
+        <div><strong class="text-ink font-semibold">Line up with your lens.</strong> Place the browser window at the top edge of your screen so the floating glass teleprompter sits right beneath your webcam.</div>
+      </div>
+      <div class="flex gap-3 p-3.5 rounded-[16px] glass-secondary">
+        <span class="font-mono text-[11px] font-bold text-accent-deep bg-accent-soft rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">2</span>
+        <div><strong class="text-ink font-semibold">Light &amp; framing.</strong> Face a soft window or lamp, keep your shoulders framed comfortably, and toggle Mirror off if visible text appears behind you.</div>
+      </div>
+      <div class="flex gap-3 p-3.5 rounded-[16px] glass-secondary">
+        <span class="font-mono text-[11px] font-bold text-accent-deep bg-accent-soft rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">3</span>
+        <div><strong class="text-ink font-semibold">Check microphone levels.</strong> Speak a sentence first and confirm the live audio meter glides comfortably into the green–amber range.</div>
+      </div>
+      <div class="flex gap-3 p-3.5 rounded-[16px] glass-secondary">
+        <span class="font-mono text-[11px] font-bold text-accent-deep bg-accent-soft rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">4</span>
+        <div><strong class="text-ink font-semibold">Aim for 45–90 seconds.</strong> Highlight who you are, core skills, one standout project, and why the opportunity excites you.</div>
+      </div>
+    </div>
+    <div class="px-5 py-3.5 border-t border-[#101624]/[0.06] flex justify-end">
+      <button data-close="guideModal" type="button" class="vf-btn vf-btn-primary vf-btn-sm">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HELP & SHORTCUTS MODAL ===== -->
+<div id="helpModal" class="hidden fixed inset-0 z-[60] bg-[#101624]/35 backdrop-blur-[8px] items-center justify-center p-4">
+  <div class="modal-card w-full max-w-lg glass-elevated rounded-[24px] overflow-hidden">
+    <div class="px-5 py-4 border-b border-[#101624]/[0.07] flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-[16px] font-bold tracking-[-0.018em] text-ink">Help &amp; Keyboard Shortcuts</h2>
+        <p class="text-[12px] text-ink-muted mt-0.5">Quick shortcuts and troubleshooting tips.</p>
+      </div>
+      <button data-close="helpModal" type="button" class="vf-icon-btn" aria-label="Close help">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div>
+        <div class="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-ink-muted mb-2.5">Keyboard Shortcuts</div>
+        <div class="rounded-[16px] overflow-hidden glass-secondary divide-y divide-[#101624]/[0.06] text-[13px]">
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-ink">Pause / resume teleprompter</span>
+            <span class="kbd">Space</span>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-ink">Step to next word</span>
+            <span class="flex gap-1"><span class="kbd">→</span><span class="kbd">↓</span></span>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-ink">Step to previous word</span>
+            <span class="flex gap-1"><span class="kbd">←</span><span class="kbd">↑</span></span>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-ink">Close active dialog</span>
+            <span class="kbd">Esc</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-[12.5px] text-ink-muted leading-relaxed">
+        <div class="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-ink-muted">Troubleshooting</div>
+        <p><strong class="text-ink font-semibold">Camera unavailable?</strong> Grant camera &amp; microphone permission in the browser address bar, close apps like Zoom or Meet, or serve locally via <code class="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-[#101624]/[0.06] text-ink">http://localhost</code> (for example, <code class="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-[#101624]/[0.06] text-ink">python3 -m http.server</code>).</p>
+        <p><strong class="text-ink font-semibold">Speech tracking not advancing?</strong> Word mode uses browser speech recognition (Chrome, Edge, or Safari). If offline or blocked, Voxfolio falls back smoothly to Pace mode, or you can switch to Speed mode for constant auto-scroll.</p>
+      </div>
+    </div>
+    <div class="px-5 py-3.5 border-t border-[#101624]/[0.06] flex justify-end">
+      <button data-close="helpModal" type="button" class="vf-btn vf-btn-glass vf-btn-sm">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STUDIO SETTINGS MODAL (LIVE TWO-WAY SYNC) ===== -->
+<div id="settingsModal" class="hidden fixed inset-0 z-[60] bg-[#101624]/35 backdrop-blur-[8px] items-center justify-center p-4">
+  <div class="modal-card w-full max-w-md glass-elevated rounded-[24px] overflow-hidden">
+    <div class="px-5 py-4 border-b border-[#101624]/[0.07] flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-[16px] font-bold tracking-[-0.018em] text-ink">Studio Settings</h2>
+        <p class="text-[12px] text-ink-muted mt-0.5">Live controls synced directly with your workspace.</p>
+      </div>
+      <button data-close="settingsModal" type="button" class="vf-icon-btn" aria-label="Close settings">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="p-5 space-y-4 text-[13px]">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div class="font-semibold text-ink">Mirror video</div>
+          <div class="text-[12px] text-ink-muted">Flip webcam preview &amp; recorded canvas horizontally</div>
+        </div>
+        <button id="setFlipBtn" type="button" class="vf-toggle vf-toggle-bare is-on" aria-label="Toggle mirror"><span class="toggle-track"><span class="toggle-knob"></span></span></button>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-3.5 border-t border-[#101624]/[0.06]">
+        <div>
+          <div class="font-semibold text-ink">Clarity enhancement</div>
+          <div class="text-[12px] text-ink-muted">Real-time WebGL sharpen, brightness &amp; contrast</div>
+        </div>
+        <button id="setClarityBtn" type="button" class="vf-toggle vf-toggle-bare is-on" aria-label="Toggle clarity enhancement"><span class="toggle-track"><span class="toggle-knob"></span></span></button>
+      </div>
+
+      <div class="pt-3.5 border-t border-[#101624]/[0.06] space-y-3.5">
+        <div class="flex items-center justify-between gap-3">
+          <label for="setLang" class="font-semibold text-ink">Speech language</label>
+          <select id="setLang" class="vf-select vf-select-sm">
+            <option value="en-IN">English (India)</option>
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <label for="setSize" class="font-semibold text-ink">Teleprompter text size</label>
+          <div class="flex items-center gap-2.5">
+            <input id="setSize" type="range" min="20" max="48" step="2" value="30" class="vf-range w-24" />
+            <span id="setSizeVal" class="font-mono text-[11px] font-semibold text-ink-muted w-9 text-right">30px</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <label for="setWidth" class="font-semibold text-ink">Teleprompter width</label>
+          <div class="flex items-center gap-2.5">
+            <input id="setWidth" type="range" min="300" max="720" step="10" value="470" class="vf-range w-24" />
+            <span id="setWidthVal" class="font-mono text-[11px] font-semibold text-ink-muted w-10 text-right">470px</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <label for="setSens" class="font-semibold text-ink">Microphone sensitivity</label>
+          <div class="flex items-center gap-2.5">
+            <input id="setSens" type="range" min="0.5" max="2.2" step="0.1" value="1.1" class="vf-range w-24" />
+            <span id="setSensVal" class="font-mono text-[11px] font-semibold text-ink-muted w-8 text-right">1.1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3.5 border-t border-[#101624]/[0.06] flex items-center justify-between gap-2">
+        <span class="text-[12px] text-ink-muted">Repositioned the teleprompter?</span>
+        <button id="setDockBtn" type="button" class="vf-btn vf-btn-glass vf-btn-sm">Dock under lens</button>
+      </div>
+    </div>
+    <div class="px-5 py-3.5 border-t border-[#101624]/[0.06] flex justify-end">
+      <button data-close="settingsModal" type="button" class="vf-btn vf-btn-primary vf-btn-sm">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- DOM helper & SVG icon snippets ---------- */
+const $ = (id) => document.getElementById(id);
+const ICON_PLAY = `<svg class="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 12 12"><path d="M2.5 1.8a.6.6 0 0 1 .9-.52l6.8 4.2a.6.6 0 0 1 0 1.04l-6.8 4.2A.6.6 0 0 1 2.5 10.2V1.8Z"/></svg>`;
+const ICON_PAUSE = `<svg class="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.8" height="9" rx="1"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="1"/></svg>`;
+const ICON_STOP = `<svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/></svg>`;
+const ICON_CANCEL = `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+const ICON_TP = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="7.5" y1="9.5" x2="16.5" y2="9.5"/><line x1="7.5" y1="13.5" x2="13.5" y2="13.5"/></svg>`;
+const ICON_ARROW = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+
+/* Preserve existing localStorage key so saved scripts stay intact */
+const KEY = 'placement_studio_script_v2';
+const DEFAULT = [
+  'Hello, my name is [Your Name].',
+  'I am a Computer Science student specialising in Artificial Intelligence and Machine Learning.',
+  'My technical skills include [Your Skills].',
+  'One project I am particularly proud of is [Project Name].',
+  'I am excited about this opportunity because [Your Reason].',
+  'Thank you for considering my application.'
+].join('\n\n');
+
+const st = {
+  stream:null, vid:'', aud:'', micLabel:'', ready:false, flip:true, clarity:true,
+  gl:null, glc:null, glOn:false, ctx:$('canvas').getContext('2d'), raf:0,
+  actx:null, an:null, micRaf:0, peak:0, peakTs:0, floor:.005, sens:1.1, voiceTs:0, speaking:false, silentMs:0, deadMs:0,
+  recording:false, counting:false, cdTimer:null, mr:null, chunks:[], t0:0, recDur:0, clock:null, fmt:{mime:'video/webm',ext:'webm'}, last:null,
+  open:false, mode:'voice', voiceOK:false, rec:null, recId:0, want:false, restart:null, resultTs:0, fallback:false,
+  words:[], idx:-1, used:0, heardLen:0, paceF:0, paceRaf:0, paceTs:0, scrolling:false, target:0, smooth:0, spRaf:0, spTs:0, spAcc:0, toast:null,
+  navMicState:''
+};
+
+/* ---------- UI status helpers ---------- */
+const fmtTime = (s) => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+
+function setStatus(text, tone = 'amber'){
+  const styles = {
+    amber: ['bg-amber-50/95 border-amber-200/90 text-amber-700', 'bg-amber-500'],
+    green: ['bg-[#ECFDF3]/95 border-[#C3EBCE] text-[#0E7A4D]', 'bg-[#149B63]'],
+    red:   ['bg-[#FEF2F2]/95 border-[#FACDCD] text-[#C83236]', 'bg-[#E5484D] rec-dot'],
+    slate: ['bg-white/80 border-[#101624]/10 text-[#465066]', 'bg-slate-400'],
+  };
+  const [pill, dot] = styles[tone] || styles.amber;
+  $('status').className = 'status-pill ' + pill;
+  $('status').innerHTML = `<span class="status-dot ${dot}"></span><span>${text}</span>`;
+}
+
+function setNavCam(state, label){
+  const dot = $('navCamDot'), txt = $('navCamText'), sdot = $('studioCamDot');
+  if (state === 'ready') {
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-[#149B63]';
+    if (sdot) sdot.className = 'w-2 h-2 rounded-full bg-[#149B63] shrink-0';
+    txt.textContent = label || 'Camera ready';
+  } else if (state === 'rec') {
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-[#E5484D] rec-dot';
+    if (sdot) sdot.className = 'w-2 h-2 rounded-full bg-[#E5484D] rec-dot shrink-0';
+    txt.textContent = label || 'Recording';
+  } else if (state === 'error') {
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-[#E5484D]';
+    if (sdot) sdot.className = 'w-2 h-2 rounded-full bg-[#E5484D] shrink-0';
+    txt.textContent = label || 'No camera';
+  } else {
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+    if (sdot) sdot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+    txt.textContent = label || 'Camera…';
+  }
+}
+
+function setNavMic(state, label){
+  if (st.navMicState === state + ':' + label) return;
+  st.navMicState = state + ':' + label;
+  const dot = $('navMicDot'), txt = $('navMicText');
+  if (state === 'active') dot.className = 'w-1.5 h-1.5 rounded-full bg-[#149B63]';
+  else if (state === 'warn') dot.className = 'w-1.5 h-1.5 rounded-full bg-[#E5484D]';
+  else dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+  txt.textContent = label;
+}
+
+function say(msg, ms = 3500){
+  $('banner').textContent = msg;
+  clearTimeout(st.toast);
+  if (ms) st.toast = setTimeout(() => {
+    $('banner').textContent = `Mirror ${st.flip?'on':'off'} · Clarity ${st.clarity?'on':'off'} · Teleprompter ${st.open?'open':'closed'}`;
+  }, ms);
+}
+
+function setVS(text, listening = false, warn = false){
+  $('vs').textContent = text;
+  $('vs').className = 'truncate px-2.5 py-0.5 rounded-full border text-[10.5px] font-semibold max-w-[205px] shadow-[0_0_0_0.5px_rgba(16,22,36,0.06)] ' +
+    (listening ? 'bg-[#ECFDF3]/95 border-[#C3EBCE] text-[#0E7A4D]' :
+     warn ? 'bg-amber-50/95 border-amber-200/90 text-amber-700' :
+     'bg-white/85 border-white/95 text-ink-muted');
+}
+
+const resumeAudio = () => { try { if (st.actx && st.actx.state === 'suspended') st.actx.resume(); } catch(e){} };
+function beep(f = 660, d = .09){
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    const c = new C(); const o = c.createOscillator(), g = c.createGain();
+    o.frequency.value = f; g.gain.setValueAtTime(.07, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + d);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d + .02);
+    setTimeout(() => c.close(), 400);
+  } catch(e){}
+}
+
+/* ---------- codec detection ---------- */
+(function detectFormat(){
+  const list = [
+    ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','mp4','MP4 (H.264)'],
+    ['video/mp4','mp4','MP4'],
+    ['video/webm;codecs=vp9,opus','webm','WebM (VP9)'],
+    ['video/webm;codecs=vp8,opus','webm','WebM (VP8)'],
+    ['video/webm','webm','WebM']
+  ];
+  for (const [m,e,l] of list) if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) {
+    st.fmt = {mime:m, ext:e}; $('fmt').textContent = l; return;
+  }
+  $('fmt').textContent = 'WebM';
+})();
+
+/* ---------- GPU unsharp-mask clarity pipeline (2D fallback) ---------- */
+function initGL(){
+  try {
+    const c = document.createElement('canvas'); const gl = c.getContext('webgl', {alpha:false, antialias:false});
+    if (!gl) return;
+    const vs = 'attribute vec2 p;varying vec2 v;void main(){gl_Position=vec4(p,0.,1.);v=vec2((p.x+1.)*.5,(1.-p.y)*.5);}';
+    const fs = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 px;uniform float flip,clar;
+      void main(){vec2 u=vec2(flip>.5?1.-v.x:v.x,v.y);vec3 c=texture2D(t,u).rgb;
+        if(clar<.5){gl_FragColor=vec4(c,1.);return;}
+        vec3 b=(texture2D(t,u+vec2(0.,-px.y)).rgb+texture2D(t,u+vec2(0.,px.y)).rgb+texture2D(t,u+vec2(px.x,0.)).rgb+texture2D(t,u+vec2(-px.x,0.)).rgb)*.25;
+        c=clamp(c+(c-b)*.65,0.,1.);c=clamp(c+.06,0.,1.);c=(c-.5)*1.14+.5;
+        float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.08);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER, gl.LINEAR],[gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k,v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+    st.gl = gl; st.glc = c; st.glOn = true; st.u = {px: gl.getUniformLocation(pr,'px'), flip: gl.getUniformLocation(pr,'flip'), clar: gl.getUniformLocation(pr,'clar')};
+  } catch (e) { console.warn('WebGL off, using 2D', e); st.glOn = false; }
+}
+
+function renderLoop(){
+  const v = $('raw'), cv = $('canvas');
+  if (v.readyState >= 2 && v.videoWidth) {
+    const w = v.videoWidth, h = v.videoHeight;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; if (st.glc) { st.glc.width = w; st.glc.height = h; } }
+    let done = false;
+    if (st.glOn) {
+      try {
+        const g = st.gl; g.viewport(0,0,w,h);
+        g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, v);
+        g.uniform2f(st.u.px, 1/w, 1/h); g.uniform1f(st.u.flip, st.flip?1:0); g.uniform1f(st.u.clar, st.clarity?1:0);
+        g.drawArrays(g.TRIANGLE_STRIP, 0, 4); st.ctx.drawImage(st.glc, 0, 0, w, h); done = true;
+      } catch (e) { st.glOn = false; }
+    }
+    if (!done) {
+      const c = st.ctx; c.save(); c.filter = st.clarity ? 'brightness(106%) contrast(114%) saturate(108%)' : 'none';
+      if (st.flip) { c.translate(w, 0); c.scale(-1, 1); }
+      c.drawImage(v, 0, 0, w, h); c.restore();
+    }
+  }
+  st.raf = requestAnimationFrame(renderLoop);
+}
+
+/* ---------- camera & microphone management ---------- */
+async function listDevices(){
+  try {
+    const d = await navigator.mediaDevices.enumerateDevices();
+    const fill = (sel, kind, cur, name) => {
+      sel.innerHTML = '';
+      const arr = d.filter(x => x.kind === kind);
+      if (!arr.length) sel.innerHTML = `<option>No ${name}</option>`;
+      arr.forEach((x,i) => {
+        const o = document.createElement('option');
+        o.value = x.deviceId;
+        o.textContent = x.label || `${name} ${i+1}`;
+        o.selected = x.deviceId === cur;
+        sel.appendChild(o);
+      });
+      if (kind === 'videoinput') $('switchCamBtn').disabled = arr.length < 2 || st.recording || st.counting;
+    };
+    fill($('camSel'), 'videoinput', st.vid, 'camera');
+    fill($('micSel'), 'audioinput', st.aud, 'microphone');
+  } catch(e){}
+}
+
+function stopStream(){
+  if (st.stream) st.stream.getTracks().forEach(t => t.stop());
+  st.stream = null; cancelAnimationFrame(st.micRaf); st.an = null;
+}
+
+async function startCamera(vid = st.vid, aud = st.aud){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return camError('Camera API unavailable', 'Open this page in Chrome or Edge, via http://localhost (see Help).');
+  }
+  setStatus('OPENING CAMERA', 'amber');
+  setNavCam('loading', 'Camera…');
+  setNavMic('idle', 'Mic…');
+  $('camHold').classList.remove('hidden'); $('retryBtn').classList.add('hidden');
+  stopStream();
+  const V = { width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:30, max:30} }; if (vid) V.deviceId = { exact: vid };
+  const A = { echoCancellation:false, noiseSuppression:true, autoGainControl:true }; if (aud) A.deviceId = { exact: aud };
+  try {
+    let s;
+    try { s = await navigator.mediaDevices.getUserMedia({video:V, audio:A}); }
+    catch (e1) { s = await navigator.mediaDevices.getUserMedia({video:true, audio:true}); }
+    st.stream = s; $('raw').srcObject = s; await $('raw').play();
+    const vt = s.getVideoTracks()[0], at = s.getAudioTracks()[0];
+    st.vid = (vt && vt.getSettings().deviceId) || vid;
+    st.aud = (at && at.getSettings().deviceId) || aud;
+    st.micLabel = at ? at.label : 'Microphone';
+    st.ready = true;
+    await listDevices();
+    startMicMeter(s);
+    $('camLabel').textContent = `${vt ? vt.label : 'Camera'} · ${$('raw').videoWidth}×${$('raw').videoHeight}`;
+    $('camHold').classList.add('hidden');
+    if (!st.recording && !st.counting) {
+      $('recBtn').disabled = false;
+      setStatus('CAMERA READY', 'green');
+      setNavCam('ready', 'Camera ready');
+    }
+    setNavMic(at && !at.muted ? 'active' : 'warn', at && !at.muted ? 'Mic ready' : 'Mic muted');
+    if (!st.raf) renderLoop();
+    say('Camera ready.', 1500);
+  } catch (err) {
+    console.error(err);
+    const m = {
+      NotAllowedError:['Permission blocked','Allow camera & microphone in the address bar, then retry.'],
+      NotFoundError:['No camera or mic found','Connect one and retry.'],
+      NotReadableError:['Camera is in use','Close Zoom / FaceTime / Meet and retry.']
+    }[err.name];
+    camError(m ? m[0] : 'Could not open camera', m ? m[1] : (err.message || 'Check permissions.'));
+  }
+}
+
+function camError(t, s){
+  st.ready = false;
+  $('recBtn').disabled = true;
+  setStatus('NO CAMERA', 'red');
+  setNavCam('error', 'No camera');
+  setNavMic('warn', 'Mic offline');
+  $('holdTitle').textContent = t;
+  $('holdSub').textContent = s;
+  $('camHold').classList.remove('hidden');
+  $('retryBtn').classList.remove('hidden');
+}
+
+/* Live mic meter + adaptive voice-activity detector */
+function startMicMeter(stream){
+  try {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    if (st.actx && st.actx.state !== 'closed') st.actx.close().catch(() => {});
+    const ctx = new C(); const src = ctx.createMediaStreamSource(stream);
+    const an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .25;
+    const z = ctx.createGain(); z.gain.value = 0; src.connect(an); an.connect(z); z.connect(ctx.destination);
+    st.actx = ctx; st.an = an; st.floor = .005; st.peak = 0; st.silentMs = 0; st.deadMs = 0;
+    const track = stream.getAudioTracks()[0]; const buf = new Uint8Array(an.fftSize); let last = performance.now();
+    const tick = (now) => {
+      if (!st.an) return; const dt = Math.min(120, now - last); last = now;
+      if (ctx.state === 'suspended') {
+        $('micPct').textContent = 'TAP';
+        setNavMic('idle', 'Mic idle');
+        st.speaking = false;
+        st.micRaf = requestAnimationFrame(tick);
+        return;
+      }
+      an.getByteTimeDomainData(buf); let sq = 0; for (let i = 0; i < buf.length; i++) { const x = (buf[i] - 128) / 128; sq += x * x; }
+      const rms = Math.sqrt(sq / buf.length);
+      if (rms >= st.peak || now - st.peakTs > 2600) { st.peak = rms; st.peakTs = now; }
+      const db = rms > .0001 ? 20 * Math.log10(rms) : -80;
+      const pct = rms < .0008 ? 0 : Math.min(100, Math.max(2, Math.round(((db + 58) / 44) * 100)));
+      $('micBar').style.width = pct + '%';
+      $('tpMic').style.width = pct + '%';
+      $('micPct').textContent = track && track.muted ? 'MUTE' : pct + '%';
+      if (rms < st.floor) st.floor = st.floor * .92 + rms * .08;
+      else if (rms < st.floor * 2) st.floor = st.floor * .992 + rms * .008;
+      const thr = Math.max(.0055, Math.min(.025, Math.max(.002, st.floor)) * 2.1) / Math.max(.5, st.sens);
+      if (rms >= thr) { st.voiceTs = now; st.speaking = true; } else if (now - st.voiceTs > 600) st.speaking = false;
+
+      const listening = st.open && st.scrolling && st.mode !== 'speed';
+      const dead = !track || track.muted || track.readyState === 'ended';
+      if (dead || (listening && st.peak < .0012)) {
+        st.deadMs += dt;
+        if (st.deadMs > 2400) {
+          $('micIcon').setAttribute('class', 'w-3.5 h-3.5 text-[#E5484D] shrink-0 transition-colors');
+          setNavMic('warn', 'Check mic');
+          if (listening) setVS('Mic hears 0% — check input', false, true);
+        }
+      } else {
+        st.deadMs = 0;
+        $('micIcon').setAttribute('class', 'w-3.5 h-3.5 text-[#149B63] shrink-0 transition-colors');
+        setNavMic('active', st.speaking ? 'Mic active' : 'Mic ready');
+      }
+
+      if (listening && st.mode === 'voice' && !st.fallback) {
+        if (st.speaking && (!st.resultTs || now - st.resultTs > 3200)) st.silentMs += dt;
+        else st.silentMs = Math.max(0, st.silentMs - dt * .3);
+        if (st.silentMs > 1400) setVS('Waiting for speech… holding place', false, true);
+      }
+      st.micRaf = requestAnimationFrame(tick);
+    };
+    st.micRaf = requestAnimationFrame(tick);
+  } catch (e) { console.warn('Mic meter off', e); }
+}
+
+/* ---------- script handling ---------- */
+function loadScript(){ let s = null; try { s = localStorage.getItem(KEY); } catch(e){} $('script').value = s !== null ? s : DEFAULT; stats(); }
+function stats(){
+  const t = $('script').value.trim();
+  const w = t ? t.split(/\s+/).length : 0;
+  $('wc').textContent = w;
+  const s = Math.round(w / 135 * 60);
+  $('dur').textContent = s >= 60 ? `${Math.floor(s/60)}m ${s%60}s` : s + 's';
+  if (st.open) buildPrompter();
+}
+const cleanScript = (s) => s.replace(/[*_#`>~]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* ---------- phonetic fuzzy speech matching ---------- */
+const COMMON = new Set('a an the i im is am are was were be to in of and or my me we it on at by for as that this with from have has do so if but not you your our'.split(' '));
+const ALIAS = new Map();
+[['hi','high','hey','hai','hello'],['third','3rd'],['first','1st'],['second','2nd'],['btech','btek','betech'],['sql','sequel'],['rag','wrag'],['pytorch','pietorch'],['cplusplus','cpp'],['krish','chris','kris','krishna','kreesh'],['goyal','goel','goyl','goyle']]
+  .forEach((g,i) => g.forEach(w => ALIAS.set(w, i)));
+const norm = (w) => w.toLowerCase().replace(/\+\+/g, 'plusplus').replace(/\+/g, 'plus').replace(/#/g, 'sharp').replace(/[^a-z0-9]/g, '');
+function pk(w){ return w.replace(/ph/g,'f').replace(/ck/g,'k').replace(/qu/g,'k').replace(/sh|ch/g,'s').replace(/z/g,'s').replace(/v/g,'w').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/([a-z])\1+/g,'$1'); }
+function lev(a, b){
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  const d = Array.from({length:n+1}, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    let p = d[0]; d[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const t = d[j];
+      d[j] = Math.min(d[j]+1, d[j-1]+1, p + (a[i-1] === b[j-1] ? 0 : 1));
+      p = t;
+    }
+  }
+  return d[n];
+}
+function sim(a, b){
+  if (a === b) return 1; if (a.length < 3 || b.length < 3) return 0;
+  const ga = ALIAS.get(a); if (ga !== undefined && ga === ALIAS.get(b)) return .95;
+  const pa = pk(a), pb = pk(b); if (pa === pb) return .92;
+  if (a.length >= 4 && b.length >= 4) {
+    if (a.startsWith(b) || b.startsWith(a)) return .85;
+    const s = 1 - lev(a, b) / Math.max(a.length, b.length); if (s >= .66) return s;
+    const q = 1 - lev(pa, pb) / Math.max(pa.length, pb.length); if (q >= .7) return q * .92;
+  }
+  return 0;
+}
+function speechTokens(t){
+  t = t.toLowerCase()
+    .replace(/\b(?:c|see)\s*(?:\+\+|plus plus)/g, 'cplusplus')
+    .replace(/\b(?:c|see)\s*(?:#|sharp)/g, 'csharp')
+    .replace(/\bb\.?\s*tech\b/g, 'btech')
+    .replace(/\bc\.?\s*s\.?\s*e\b\.?/g, 'cse')
+    .replace(/\bi am\b/g, 'im')
+    .replace(/\bi have\b/g, 'ive')
+    .replace(/\bdo not\b/g, 'dont')
+    .replace(/\bcan not\b/g, 'cannot');
+  return t.split(/\s+/).map(norm).filter(Boolean);
+}
+const weight = (w) => (COMMON.has(w) || w.length <= 2) ? .4 : w.length >= 6 ? 1.3 : 1;
+
+const MAX_JUMP = 12;
+function locate(tokens){
+  const W = st.words, n = W.length, m = tokens.length; if (!m || !n) return -1;
+  const to = Math.min(n - 1, st.idx + MAX_JUMP);
+  for (let p = st.idx + 1; p <= to; p++) {
+    let score = 0, run = 0;
+    for (let k = 0; k < m && p - k >= 0; k++) {
+      const s = sim(tokens[m - 1 - k], W[p - k].norm); if (s < .7) break;
+      score += s * weight(W[p - k].norm); run++;
+    }
+    if (!run) continue;
+    const d = p - st.idx;
+    if (d === 1) return p;
+    if (d <= 4 && score >= .8) return p;
+    if (d <= 8 && run >= 2 && score >= 1.6) return p;
+    if (run >= 3 && score >= 2.4) return p;
+  }
+  return -1;
+}
+function handleResult(ev, id){
+  if (id !== st.recId || !st.want || !st.open) return;
+  const res = ev.results; if (!res.length) return;
+  st.resultTs = performance.now(); st.silentMs = 0; st.fallback = false;
+  let text = ''; for (let i = 0; i < res.length; i++) text += ' ' + res[i][0].transcript;
+  const toks = speechTokens(text);
+  st.heardLen = toks.length; st.used = Math.min(st.used, toks.length);
+  if (toks.length) setVS(`Heard: “${toks.slice(-4).join(' ')}”`, true);
+  for (let t = st.used; t < toks.length; t++) {
+    const p = locate(toks.slice(Math.max(0, t - 7), t + 1));
+    if (p > st.idx) { st.paceF = p; setIdx(p); st.used = t + 1; }
+  }
+  if (st.words.length && st.idx >= st.words.length - 1) setVS('Script finished', false);
+}
+
+/* ---------- teleprompter rendering & scrolling ---------- */
+function buildPrompter(){
+  const txt = cleanScript($('script').value), box = $('tpText'); box.textContent = ''; st.words = [];
+  if (!txt) { box.textContent = '(Your script is empty)'; progress(); return; }
+  const re = /([A-Za-z][A-Za-z0-9]*(?:[.'’][A-Za-z0-9]+)*(?:\+\+|\+|#)?|[0-9]+(?:[.,][0-9]+)*)/g;
+  const frag = document.createDocumentFragment(); let last = 0, m;
+  while ((m = re.exec(txt))) {
+    if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+    const s = document.createElement('span'); s.className = 'tw'; s.textContent = m[0];
+    const i = st.words.length; s.onclick = () => jump(i);
+    frag.appendChild(s); st.words.push({ norm: norm(m[0]), raw: m[0], el: s });
+    last = m.index + m[0].length;
+  }
+  if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+  box.appendChild(frag); st.idx = Math.min(st.idx, st.words.length - 1); paintAll();
+}
+function paintAll(){ st.words.forEach((w, i) => { w.el.className = 'tw' + (i < st.idx ? ' done' : i === st.idx ? ' cur' : ''); }); progress(); }
+function progress(){ $('prog').textContent = `${Math.max(0, st.idx + 1)} / ${st.words.length}`; }
+function setIdx(n, doScroll = true){
+  n = Math.max(-1, Math.min(st.words.length - 1, n)); const o = st.idx;
+  if (n < o || n - o > 60) { st.idx = n; paintAll(); }
+  else { st.idx = n; for (let i = Math.max(0, o); i <= n; i++) st.words[i].el.className = 'tw' + (i < n ? ' done' : ' cur'); progress(); }
+  st.paceF = Math.max(st.paceF, n);
+  if (doScroll) scrollToWord(n);
+}
+function scrollToWord(i){
+  const lh = parseFloat($('tpText').style.fontSize || 30) * 1.38;
+  st.target = i < 0 || !st.words[i] ? 0 : Math.max(0, st.words[i].el.offsetTop - lh * .9);
+  if (st.smooth) return;
+  const f = () => {
+    const a = $('tpArea'), d = st.target - a.scrollTop;
+    if (Math.abs(d) < .6) { a.scrollTop = st.target; st.smooth = 0; return; }
+    let step = d * .22; if (Math.abs(step) < 1) step = Math.sign(d);
+    a.scrollTop += step; st.smooth = requestAnimationFrame(f);
+  };
+  st.smooth = requestAnimationFrame(f);
+}
+function jump(i){ st.used = st.heardLen; st.paceF = i; st.idx = Math.min(st.idx, st.words.length); setIdx(i); setVS(`Jumped to “${st.words[i].raw}”`, st.scrolling); }
+
+/* ---------- speech recognition lifecycle ---------- */
+function spawn(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || !st.want || !st.open) return;
+  const id = ++st.recId, r = new SR(); st.used = 0; st.heardLen = 0;
+  r.continuous = true; r.interimResults = true; r.maxAlternatives = 3; r.lang = $('lang').value;
+  r.onstart = () => { if (id === st.recId && !st.fallback && !st.resultTs) setVS('Listening… speak naturally', true); };
+  r.onresult = (e) => handleResult(e, id);
+  r.onerror = (e) => {
+    if (id !== st.recId || !st.want) return;
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { st.want = false; activateFallback('Speech blocked — offline pace'); }
+    else if (e.error === 'network') activateFallback('No speech server — offline pace');
+    else if (e.error === 'audio-capture') setVS('Mic busy — try Pace mode', false, true);
+  };
+  r.onend = () => {
+    if (id !== st.recId) return; st.rec = null;
+    if (st.want && st.open && st.mode === 'voice') st.restart = setTimeout(() => { if (st.want && st.open) spawn(); }, 200);
+  };
+  st.rec = r; try { r.start(); } catch (e) { activateFallback('Offline pace'); }
+}
+function startVoice(){
+  clearTimeout(st.restart); st.want = true; st.fallback = false; st.resultTs = 0; st.silentMs = 0; setVS('Starting listener…', true);
+  if (st.rec) { st.recId++; try { st.rec.onend = null; st.rec.stop(); } catch(e){} st.rec = null; }
+  setTimeout(() => { if (st.want && st.open && st.mode === 'voice') spawn(); }, 120);
+}
+function stopVoice(){
+  st.want = false; st.fallback = false; st.recId++; clearTimeout(st.restart);
+  if (st.rec) { try { st.rec.onend = st.rec.onresult = st.rec.onerror = null; st.rec.stop(); } catch(e){} st.rec = null; }
+}
+function activateFallback(msg){
+  if (!st.scrolling || !st.open) return;
+  if (!st.fallback) {
+    st.fallback = true; setVS(msg, true, true);
+    say('Speech engine silent — using offline pace. Keep talking naturally.', 3500);
+  }
+  startPace();
+}
+
+/* ---------- offline pace & fixed speed scrolling ---------- */
+function startPace(){
+  st.paceF = Math.max(st.paceF, st.idx < 0 ? 0 : st.idx); st.paceTs = performance.now(); if (st.paceRaf) return;
+  const step = (ts) => {
+    const active = st.open && st.scrolling && (st.mode === 'pace' || (st.mode === 'voice' && st.fallback));
+    if (!active) { st.paceRaf = 0; return; }
+    const dt = Math.min(.12, Math.max(0, (ts - st.paceTs) / 1000)); st.paceTs = ts; const total = st.words.length;
+    if (st.idx >= total - 1 && total) setVS('Script finished', false);
+    else if (st.speaking) {
+      st.paceF = Math.min(total - 1, st.paceF + (Number($('wpm').value) || 140) / 60 * dt);
+      const n = Math.floor(st.paceF); if (n > st.idx) setIdx(n);
+      if (st.mode === 'pace') setVS('Speaking — pacing script', true);
+    }
+    else if (st.mode === 'pace') setVS('Paused — speak to scroll', false);
+    st.paceRaf = requestAnimationFrame(step);
+  };
+  st.paceRaf = requestAnimationFrame(step);
+}
+function startSpeed(){
+  st.spTs = performance.now(); st.spAcc = 0;
+  const step = (ts) => {
+    if (!st.scrolling || !st.open || st.mode !== 'speed') return;
+    const dt = Math.min(.1, (ts - st.spTs) / 1000); st.spTs = ts;
+    st.spAcc += (10 + Number($('spd').value) * 11) * dt;
+    const a = $('tpArea'); if (st.spAcc >= .5) { a.scrollTop += st.spAcc; st.spAcc = 0; }
+    if (a.scrollTop + a.clientHeight >= a.scrollHeight - 2) { pauseScroll(); return; }
+    st.spRaf = requestAnimationFrame(step);
+  };
+  st.spRaf = requestAnimationFrame(step);
+}
+
+/* ---------- teleprompter UI & drag controls ---------- */
+function applyModeUI(){
+  [['Word','voice','mWord','sWord'],['Pace','pace','mPace','sPace'],['Speed','speed','mSpeed','sSpeed']].forEach(([,m,tpId,sId]) => {
+    const on = st.mode === m;
+    $(tpId).className = 'm !py-[3px] !px-2.5 !text-[11px]' + (on ? ' on' : '');
+    $(sId).className = 'm' + (on ? ' on' : '');
+  });
+  $('lang').style.display = st.mode === 'voice' ? '' : 'none';
+  $('wpmWrap').classList.toggle('hidden', st.mode !== 'pace');
+  $('wpmWrap').classList.toggle('flex', st.mode === 'pace');
+  $('spdWrap').classList.toggle('hidden', st.mode !== 'speed');
+  $('spdWrap').classList.toggle('flex', st.mode === 'speed');
+}
+
+function setMode(m){
+  resumeAudio();
+  if (m === 'voice' && !st.voiceOK) {
+    say('Word mode needs Chrome, Edge or Safari — using Pace.', 3500);
+    return;
+  }
+  if (m === st.mode) return;
+  const was = st.scrolling;
+  pauseScroll();
+  st.mode = m;
+  applyModeUI();
+  setVS(m === 'voice' ? 'Word follow ready' : m === 'pace' ? 'Pace ready' : 'Speed mode');
+  if (was && st.open) startScroll();
+}
+
+function syncTpToggleBtn(isOpen){
+  const btn = $('tpBtn'), lbtn = $('sLaunchBtn');
+  if (isOpen) {
+    btn.className = 'vf-btn vf-btn-primary vf-btn-studio';
+    btn.innerHTML = `${ICON_TP}<span>Teleprompter open</span>`;
+    lbtn.innerHTML = `<span>Close overlay</span>`;
+  } else {
+    btn.className = 'vf-btn vf-btn-soft vf-btn-studio';
+    btn.innerHTML = `${ICON_TP}<span>Open teleprompter</span>`;
+    lbtn.innerHTML = `<span>Launch overlay</span>${ICON_ARROW}`;
+  }
+}
+
+function openPrompter(){
+  resumeAudio();
+  if (!$('script').value.trim()) { say('Your script is empty — type or paste it first.', 3500); return false; }
+  buildPrompter(); $('tp').classList.add('open'); st.open = true; scrollToWord(st.idx);
+  syncTpToggleBtn(true);
+  say('Teleprompter open beneath your lens — press Start and speak.', 3500);
+  return true;
+}
+
+function closePrompter(){
+  pauseScroll(); $('tp').classList.remove('open'); st.open = false;
+  syncTpToggleBtn(false);
+}
+
+function startScroll(){
+  resumeAudio(); if (!st.open || st.scrolling) return; st.scrolling = true;
+  $('goBtn').innerHTML = `${ICON_PAUSE}<span>Pause</span>`;
+  $('goBtn').classList.remove('vf-btn-primary');
+  $('goBtn').classList.add('vf-btn-stop');
+  if (st.mode === 'voice' && st.voiceOK) startVoice();
+  else if (st.mode === 'speed') startSpeed();
+  else { setVS('Paused — speak to scroll'); startPace(); }
+}
+
+function pauseScroll(){
+  st.scrolling = false; stopVoice(); cancelAnimationFrame(st.paceRaf); st.paceRaf = 0; cancelAnimationFrame(st.spRaf);
+  $('goBtn').innerHTML = `${ICON_PLAY}<span>Start</span>`;
+  $('goBtn').classList.remove('vf-btn-stop');
+  $('goBtn').classList.add('vf-btn-primary');
+  setVS('Paused');
+}
+
+const toggleScroll = () => { if (!st.open) return; st.scrolling ? pauseScroll() : startScroll(); };
+
+function resetScroll(){
+  pauseScroll(); st.used = st.heardLen = 0; st.paceF = 0; st.idx = -1; paintAll();
+  $('tpArea').scrollTop = 0; st.target = 0; setVS('Ready');
+}
+
+function dockPrompter(){
+  const o = $('tp');
+  o.style.top = '0px';
+  o.style.left = '50%';
+  o.style.transform = 'translateX(-50%)';
+  if (st.open) scrollToWord(st.idx);
+  say('Teleprompter docked beneath your webcam lens.', 2000);
+}
+
+function clampPrompter(){
+  const o = $('tp');
+  if (o.style.transform !== 'none') return;
+  const r = o.getBoundingClientRect();
+  o.style.left = Math.min(Math.max(0, innerWidth - r.width), Math.max(0, r.left)) + 'px';
+  o.style.top = Math.min(Math.max(0, innerHeight - 60), Math.max(0, r.top)) + 'px';
+}
+
+/* Pointer-capture drag + double-click dock */
+(function(){
+  const h = $('tpHead'), o = $('tp'); let drag = false, ox = 0, oy = 0;
+  h.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    const r = o.getBoundingClientRect();
+    o.style.left = r.left + 'px'; o.style.top = r.top + 'px'; o.style.transform = 'none';
+    ox = e.clientX - r.left; oy = e.clientY - r.top; drag = true; h.setPointerCapture(e.pointerId);
+  });
+  h.addEventListener('pointermove', (e) => {
+    if (!drag) return; const r = o.getBoundingClientRect();
+    o.style.left = Math.min(Math.max(0, innerWidth - r.width), Math.max(0, e.clientX - ox)) + 'px';
+    o.style.top = Math.min(Math.max(0, innerHeight - 60), Math.max(0, e.clientY - oy)) + 'px';
+  });
+  h.addEventListener('pointerup', () => { drag = false; });
+  h.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) dockPrompter(); });
+})();
+window.addEventListener('resize', clampPrompter);
+
+/* ---------- synced setting controls ---------- */
+function applyFlipUI(){
+  $('flipBtn').classList.toggle('is-on', st.flip);
+  $('flipBtn').setAttribute('aria-pressed', String(st.flip));
+  $('setFlipBtn').classList.toggle('is-on', st.flip);
+}
+function applyClarityUI(){
+  $('clarityBtn').classList.toggle('is-on', st.clarity);
+  $('clarityBtn').setAttribute('aria-pressed', String(st.clarity));
+  $('setClarityBtn').classList.toggle('is-on', st.clarity);
+}
+function applyFontSize(val){
+  const v = String(val);
+  $('tpText').style.fontSize = v + 'px';
+  $('size').value = v;
+  $('sSize').value = v;
+  $('setSize').value = v;
+  $('sSizeVal').textContent = v + 'px';
+  $('setSizeVal').textContent = v + 'px';
+  scrollToWord(st.idx);
+}
+function applyTpWidth(val){
+  const v = Number(val);
+  $('tp').style.width = v + 'px';
+  $('width').value = String(v);
+  $('setWidth').value = String(v);
+  $('setWidthVal').textContent = v + 'px';
+  clampPrompter();
+  setTimeout(() => scrollToWord(st.idx), 30);
+}
+function applySens(val){
+  st.sens = Number(val);
+  $('sens').value = String(val);
+  $('setSens').value = String(val);
+  $('setSensVal').textContent = Number(val).toFixed(1);
+}
+function applyLang(val){
+  $('lang').value = val;
+  $('setLang').value = val;
+  if (st.want) { stopVoice(); startVoice(); }
+}
+
+/* ---------- recording pipeline ---------- */
+function setStopLabel(text, isCancel = false){
+  $('stopBtn').innerHTML = isCancel ? `${ICON_CANCEL}<span>${text}</span>` : `${ICON_STOP}<span>${text}</span>`;
+}
+
+function startRecordingFlow(){
+  resumeAudio(); if (st.recording || st.counting) return;
+  if (!st.ready) return say('Camera is not ready yet.');
+  if ($('script').value.trim() && !st.open) openPrompter();
+  if (st.open) resetScroll();
+  st.counting = true;
+  $('recBtn').disabled = true;
+  $('switchCamBtn').disabled = true;
+  $('stopBtn').disabled = false;
+  setStopLabel('Cancel', true);
+  countdown(3);
+}
+
+function countdown(n){
+  if (!st.counting) return;
+  if (n > 0) {
+    $('cd').classList.remove('hidden'); $('cd').classList.add('flex');
+    const e = $('cdNum'); e.classList.remove('pop'); void e.offsetWidth; e.textContent = n; e.classList.add('pop');
+    $('timer').textContent = '00:0' + n;
+    setStatus('STARTING IN ' + n, 'amber');
+    beep(520 + (3 - n) * 90);
+    st.cdTimer = setTimeout(() => countdown(n - 1), 1000);
+  } else {
+    $('cd').classList.add('hidden'); $('cd').classList.remove('flex');
+    st.counting = false;
+    beep(880, .12);
+    beginRecording();
+  }
+}
+
+function beginRecording(){
+  try {
+    const cs = $('canvas').captureStream(30);
+    const stream = new MediaStream([...cs.getVideoTracks(), ...st.stream.getAudioTracks()]);
+    const opt = { videoBitsPerSecond: 5500000, audioBitsPerSecond: 192000 };
+    if (MediaRecorder.isTypeSupported(st.fmt.mime)) opt.mimeType = st.fmt.mime;
+    st.chunks = []; const mr = new MediaRecorder(stream, opt);
+    mr.ondataavailable = (e) => { if (e.data && e.data.size) st.chunks.push(e.data); };
+    mr.onstop = finishRecording;
+    mr.onerror = (e) => say('Recording error: ' + (e.error && e.error.message), 5000);
+    st.mr = mr; st.t0 = Date.now(); st.recDur = 0; st.recording = true; mr.start(500);
+    setStatus('RECORDING', 'red');
+    setNavCam('rec', 'Recording');
+    $('recPill').classList.remove('hidden'); $('recPill').classList.add('inline-flex');
+    $('recBtn').classList.add('rec-active-ring');
+    $('viewportFrame').classList.add('is-recording-frame');
+    setStopLabel('Stop & save', false);
+    $('timer').classList.add('is-recording');
+    st.clock = setInterval(() => {
+      const t = fmtTime((Date.now() - st.t0) / 1000);
+      $('timer').textContent = t;
+      $('recText').textContent = 'REC ' + t;
+    }, 250);
+    say('Recording live — read naturally, then press Stop & save.', 4000);
+    if (st.open) startScroll();
+  } catch (e) {
+    st.recording = false; idle(); say('Could not start recording: ' + e.message, 6000);
+  }
+}
+
+function stopOrCancel(){
+  if (st.counting && !st.recording) {
+    clearTimeout(st.cdTimer); st.counting = false;
+    $('cd').classList.add('hidden'); $('cd').classList.remove('flex');
+    idle(); return say('Countdown cancelled.');
+  }
+  if (!st.recording || !st.mr) return;
+  st.recDur = (Date.now() - st.t0) / 1000;
+  st.recording = false; clearInterval(st.clock); pauseScroll();
+  $('recPill').classList.add('hidden'); $('recPill').classList.remove('inline-flex');
+  $('recBtn').classList.remove('rec-active-ring');
+  $('viewportFrame').classList.remove('is-recording-frame');
+  $('stopBtn').disabled = true; setStatus('SAVING', 'amber');
+  if (st.mr.state !== 'inactive') st.mr.stop();
+}
+
+function idle(){
+  $('recBtn').disabled = !st.ready;
+  $('recBtn').classList.remove('rec-active-ring');
+  $('viewportFrame').classList.remove('is-recording-frame');
+  $('stopBtn').disabled = true;
+  $('switchCamBtn').disabled = $('camSel').options.length < 2;
+  setStopLabel('Stop & save', false);
+  $('timer').textContent = '00:00';
+  $('timer').classList.remove('is-recording');
+  setStatus(st.ready ? 'CAMERA READY' : 'NO CAMERA', st.ready ? 'green' : 'red');
+  setNavCam(st.ready ? 'ready' : 'error', st.ready ? 'Camera ready' : 'No camera');
+}
+
+function finishRecording(){
+  const mime = (st.mr && st.mr.mimeType) || st.fmt.mime, ext = mime.includes('mp4') ? 'mp4' : 'webm';
+  const blob = new Blob(st.chunks, { type: mime }); st.chunks = [];
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  const name = `VideoCV_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.${ext}`;
+  if (st.last && st.last.url) { try { URL.revokeObjectURL(st.last.url); } catch(e){} }
+  const url = URL.createObjectURL(blob);
+  st.last = { blob, name, url };
+  download();
+  idle();
+  setStatus('VIDEO SAVED', 'green');
+  const durSec = st.recDur || (Date.now() - st.t0) / 1000;
+  $('resMeta').textContent = `${name} · ${(blob.size / 1048576).toFixed(1)} MB · ${fmtTime(durSec)}`;
+  $('play').src = url;
+  $('result').classList.remove('hidden'); $('result').classList.add('flex');
+}
+
+function download(){
+  if (!st.last) return;
+  const a = document.createElement('a'); a.href = st.last.url; a.download = st.last.name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function closeResult(){
+  $('play').pause();
+  $('result').classList.add('hidden'); $('result').classList.remove('flex');
+}
+
+/* ---------- modals ---------- */
+function openModal(id){ $(id).classList.remove('hidden'); $(id).classList.add('flex'); }
+function closeModal(id){ $(id).classList.add('hidden'); $(id).classList.remove('flex'); }
+function closeAllModals(){ closeResult(); ['guideModal','helpModal','settingsModal'].forEach(closeModal); }
+
+['guideModal','helpModal','settingsModal','result'].forEach((id) => {
+  $(id).addEventListener('click', (e) => {
+    if (e.target === $(id)) { id === 'result' ? closeResult() : closeModal(id); }
+  });
+});
+document.querySelectorAll('[data-close]').forEach((btn) => {
+  btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+});
+
+/* ---------- event bindings ---------- */
+document.addEventListener('pointerdown', resumeAudio, { passive: true });
+
+$('flipBtn').onclick = $('setFlipBtn').onclick = () => {
+  st.flip = !st.flip; applyFlipUI();
+  say(st.flip ? 'Mirror on — recorded video is mirrored.' : 'Mirror off.');
+};
+$('clarityBtn').onclick = $('setClarityBtn').onclick = () => {
+  st.clarity = !st.clarity; applyClarityUI();
+  say(st.clarity ? 'Clarity enhancement enabled.' : 'Clarity enhancement off.', 2000);
+};
+$('camSel').onchange = () => { if (!st.recording && !st.counting) startCamera($('camSel').value, st.aud); };
+$('micSel').onchange = () => { if (!st.recording && !st.counting) startCamera(st.vid, $('micSel').value); };
+$('switchCamBtn').onclick = () => {
+  if (st.recording || st.counting) return;
+  const sel = $('camSel'); if (sel.options.length < 2) return;
+  const next = (sel.selectedIndex + 1) % sel.options.length;
+  sel.selectedIndex = next;
+  startCamera(sel.value, st.aud);
+};
+
+$('retryBtn').onclick = () => startCamera();
+$('recBtn').onclick = startRecordingFlow;
+$('stopBtn').onclick = stopOrCancel;
+$('tpBtn').onclick = $('sLaunchBtn').onclick = () => st.open ? closePrompter() : openPrompter();
+$('recenterQuickBtn').onclick = $('setDockBtn').onclick = dockPrompter;
+
+$('script').oninput = () => {
+  try { localStorage.setItem(KEY, $('script').value); $('saved').textContent = 'Saved'; }
+  catch(e){ $('saved').textContent = 'Local'; }
+  stats();
+};
+$('resetScript').onclick = () => { $('script').value = DEFAULT; $('script').oninput(); say('Script reset to template.', 2000); };
+
+$('tpClose').onclick = closePrompter;
+$('goBtn').onclick = toggleScroll;
+$('rstBtn').onclick = resetScroll;
+
+$('mWord').onclick = $('sWord').onclick = () => setMode('voice');
+$('mPace').onclick = $('sPace').onclick = () => setMode('pace');
+$('mSpeed').onclick = $('sSpeed').onclick = () => setMode('speed');
+
+$('lang').onchange = () => applyLang($('lang').value);
+$('setLang').onchange = () => applyLang($('setLang').value);
+
+$('size').oninput = () => applyFontSize($('size').value);
+$('sSize').oninput = () => applyFontSize($('sSize').value);
+$('setSize').oninput = () => applyFontSize($('setSize').value);
+
+$('width').oninput = () => applyTpWidth($('width').value);
+$('setWidth').oninput = () => applyTpWidth($('setWidth').value);
+
+$('sens').oninput = () => applySens($('sens').value);
+$('setSens').oninput = () => applySens($('setSens').value);
+
+$('guideBtn').onclick = () => openModal('guideModal');
+$('helpBtn').onclick = () => openModal('helpModal');
+$('settingsBtn').onclick = () => openModal('settingsModal');
+
+$('resClose').onclick = closeResult;
+$('againBtn').onclick = closeResult;
+$('dlBtn').onclick = download;
+
+document.addEventListener('keydown', (e) => {
+  const t = document.activeElement ? document.activeElement.tagName : '';
+  if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT') return;
+  if (e.code === 'Space' && st.open) { e.preventDefault(); toggleScroll(); }
+  if (st.open && st.mode !== 'speed' && (e.code === 'ArrowRight' || e.code === 'ArrowDown')) {
+    e.preventDefault(); jump(Math.min(st.words.length - 1, st.idx + 1));
+  }
+  if (st.open && st.mode !== 'speed' && (e.code === 'ArrowLeft' || e.code === 'ArrowUp')) {
+    e.preventDefault(); jump(Math.max(0, st.idx - 1));
+  }
+  if (e.code === 'Escape') closeAllModals();
+});
+
+window.addEventListener('beforeunload', (e) => { if (st.recording) { e.preventDefault(); e.returnValue = ''; } });
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+  navigator.mediaDevices.addEventListener('devicechange', listDevices);
+}
+
+/* ---------- bootstrap ---------- */
+st.voiceOK = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+if (!st.voiceOK) {
+  st.mode = 'pace';
+  $('mWord').style.opacity = .4;
+  $('sWord').style.opacity = .4;
+}
+applyFlipUI();
+applyClarityUI();
+applyModeUI();
+applyFontSize(30);
+applyTpWidth(470);
+applySens(1.1);
+loadScript();
+initGL();
+startCamera();
+})();
+</script>
+</body>
+</html>
